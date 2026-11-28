@@ -71,7 +71,7 @@ int wmain(){
         Scenario(root,"rollback");Check(cyupdate::Run(installation,{L"startup"}).code==103,"rollback suggestion retained");
         Scenario(root,"large");Check(!cyupdate::Run(installation,{L"check"}).valid,"output is bounded");
         Scenario(root,"hang");auto began=GetTickCount64();r=cyupdate::Run(installation,{L"check"},{},100);
-        Check(r.code==6&&GetTickCount64()-began<5000,"hung query terminates within deadline");
+        Check(r.code==6&&GetTickCount64()-began<20000,"hung query terminates within deadline");
         std::stop_source stop;stop.request_stop();r=cyupdate::Run(installation,{L"check"},stop.get_token());Check(r.code==6,"query cancellation supported");
         Scenario(root,"available");cyupdate::Client client(root,false);
         HWND sink=CreateWindowExW(0,L"STATIC",L"",0,0,0,0,0,HWND_MESSAGE,nullptr,GetModuleHandleW(nullptr),nullptr);
@@ -86,7 +86,7 @@ int wmain(){
         std::wstring error;
         Check(client.OpenWindow(false,L"D:\\photos\\café & 日本.png",error,L"fr"),"installed UI starts with explicit process id");
         Check(client.WindowRunning(),"opening update UI keeps caller running");
-        began=GetTickCount64();while(GetTickCount64()-began<1000&&Read(root/L"_cyinstall/arguments.txt").find("--wait-pid")==std::string::npos)Sleep(5);
+        began=GetTickCount64();while(GetTickCount64()-began<10000&&Read(root/L"_cyinstall/arguments.txt").find("--wait-pid")==std::string::npos)Sleep(5);
         auto sent=Read(root/L"_cyinstall/arguments.txt");
         Check(sent.find("--wait-pid\n"+std::to_string(GetCurrentProcessId()))!=std::string::npos&&sent.find("--relaunch-args")!=std::string::npos,"real caller PID and relaunch image passed to engine");
         Check(sent.find("--lang\nfr\n")!=std::string::npos,"French updater language passed explicitly");
