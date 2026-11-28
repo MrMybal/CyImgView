@@ -4,13 +4,13 @@ title: What changed?
 description: Discover recent changes that affect everyday image work.
 section: About
 order: 250
-revision: 7
+revision: 8
 ---
 
 
 ## 1.12.0 — CyInstaller integration {#v1-12-0}
 
-- Installed copies delegate signed updates, verification, normal closure, relaunch and rollback to CyInstaller. Startup is recorded before plugins and confirmed after successful initialization.
+- Installed and managed portable copies delegate updates, verification, normal closure, relaunch and rollback to CyInstaller. Startup is recorded before plugins and confirmed after successful initialization.
 - Existing configuration and editable projects are preserved; personal HLSL effects remain mutable.
 - The first transition from the old installer requires a new empty program folder and a manual setup. Read the [migration guide](updates.md#migration).
 - This source version is prepared locally; public downloads remain on the latest published release until publication.

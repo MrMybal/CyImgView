@@ -4,7 +4,7 @@ title: Confidentialité et fichiers locaux
 description: Comprenez les réglages locaux, les fichiers temporaires et les connexions de mise à jour.
 section: Guides
 order: 120
-sourceRevision: 3
+sourceRevision: 4
 parent: settings
 ---
 
@@ -12,7 +12,7 @@ parent: settings
 ## Confidentialité et fichiers locaux {#privacy}
 
 - **Aucune télémétrie**, aucun compte, aucune publicité.
-- **Connexions facultatives de mise à jour** : CyInstaller installé interroge les releases publiques de GitHub et télécharge les métadonnées signées, le moteur et les paquets applicatifs. La recherche automatique est limitée à un intervalle de 20 heures et se désactive dans les Paramètres. Images, documents et réglages ne sont pas envoyés. GitHub reçoit les informations habituelles des requêtes, dont votre adresse IP. Les résultats hors ligne issus du cache sont signalés. Les copies portables/de développement ne recherchent pas automatiquement les mises à jour.
+- **Connexions facultatives de mise à jour** : CyInstaller installé interroge les releases publiques de GitHub et télécharge les métadonnées de mise à jour, le moteur et les paquets applicatifs. La recherche automatique est limitée à un intervalle de 20 heures et se désactive dans les Paramètres. Images, documents et réglages ne sont pas envoyés. GitHub reçoit les informations habituelles des requêtes, dont votre adresse IP. Les résultats hors ligne issus du cache sont signalés. Les copies portables gérées appliquent le même réglage de recherche automatique, avec une configuration distincte pour chaque copie. Les versions de développement désactivent les mises à jour.
 - **Fichiers locaux** : réglages dans `%APPDATA%\CyImgView\settings.ini` (et `develop_last.ini`
   pour les réglages du mode Développement), journal de plantage éventuel dans
   `%LOCALAPPDATA%\CyImgView\crash.txt` (jamais envoyé), exports temporaires de « Ouvrir avec »

@@ -4,7 +4,7 @@ title: Privacy and local files
 description: Understand local settings, temporary files and optional update connections.
 section: Guides
 order: 120
-revision: 3
+revision: 4
 parent: settings
 ---
 
@@ -12,7 +12,7 @@ parent: settings
 ## Privacy and local files {#privacy}
 
 - **No telemetry**, account or advertising.
-- **Optional update connections**: installed CyInstaller queries public GitHub releases and downloads signed metadata, engine and application packages. Automatic checks are limited to a 20-hour interval; disable them in Settings. Images, documents and settings are not uploaded. GitHub sees normal network request information, including your IP address. Offline cached results are identified. Portable/development builds make no automatic update requests.
+- **Optional update connections**: installed CyInstaller queries public GitHub releases and downloads update metadata, engine and application packages. Automatic checks are limited to a 20-hour interval; disable them in Settings. Images, documents and settings are not uploaded. GitHub sees normal network request information, including your IP address. Offline cached results are identified. Managed portable copies use the same setting for automatic checks, with a separate configuration for each copy. Development builds disable updates.
 - **Local files**: settings in `%APPDATA%\CyImgView\settings.ini` (and `develop_last.ini`
   for Develop settings), optional crash log in `%LOCALAPPDATA%\CyImgView\crash.txt`
   (never sent), and temporary “Open with” exports in `%TEMP%\CyImgView` (deleted after 24 hours).
