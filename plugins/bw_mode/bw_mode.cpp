@@ -9,6 +9,7 @@
 // virage (teinte et saturation des ombres et des hautes lumières) ; grain.
 
 #include "cyimg_edit_plugin.h"
+#include "cyimg_export.h"
 
 #include <algorithm>
 #include <cmath>
@@ -205,4 +206,4 @@ const CyImgEditPlugin kPlugin = {
 
 }  // namespace
 
-extern "C" __declspec(dllexport) const CyImgEditPlugin* CyImg_GetEditPlugin(const CyImgEditHost*) { return &kPlugin; }
+CYIMG_PLUGIN_EXPORT const CyImgEditPlugin* CyImg_GetEditPlugin(const CyImgEditHost*) { return &kPlugin; }

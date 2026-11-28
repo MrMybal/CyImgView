@@ -1,7 +1,6 @@
 #include "i18n.h"
 #include "version.h"
 #include "viewer.h"
-#include "file_associations.h"
 
 #include <shellapi.h>
 
@@ -57,33 +56,40 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show) {
         wchar_t exe[MAX_PATH * 2], lang[32] = {};
         DWORD n = GetModuleFileNameW(nullptr, exe, ARRAYSIZE(exe));
         std::wstring dir(exe, n);
-        cyimg::shell::RefreshInstalledProjectAssociation(dir);
         dir = dir.substr(0, dir.find_last_of(L'\\'));
         GetPrivateProfileStringW(L"settings", L"language", L"", lang, ARRAYSIZE(lang), SettingsIniPath().c_str());
         i18n::Init(dir, lang);
     }
     CleanTempExports(24);  // anciens exports temporaires « Ouvrir avec » (images modifiées)
 
-    std::wstring path;
+    cyupdate::LaunchArguments launch;
     int argc = 0;
     if (LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc)) {
-        if (argc > 1) path = argv[1];
+        launch = cyupdate::ParseLaunchArguments(std::vector<std::wstring>(argv + 1, argv + argc));
         LocalFree(argv);
+    }
+    if (!launch.valid) {
+        MessageBoxW(nullptr, T("cyupdate.arguments"), L"CyImgView", MB_ICONERROR);
+        CoUninitialize();
+        return 2;
+    }
+    if (!launch.updatedFrom.empty()) {
+        wchar_t resume[32768] = {};
+        GetPrivateProfileStringW(L"cyinstaller", L"resume_path", L"", resume, ARRAYSIZE(resume), SettingsIniPath().c_str());
+        if (*resume && GetFileAttributesW(resume) != INVALID_FILE_ATTRIBUTES) launch.image = resume;
     }
 
     // Option « Ouvrir les fichiers dans la fenêtre existante »
-    if (!path.empty() && GetPrivateProfileIntW(L"settings", L"single_instance", 0, SettingsIniPath().c_str()) &&
-        ForwardToRunningInstance(path)) {
+    if (launch.updatedFrom.empty() && !launch.image.empty() && GetPrivateProfileIntW(L"settings", L"single_instance", 0, SettingsIniPath().c_str()) &&
+        ForwardToRunningInstance(launch.image)) {
         CoUninitialize();
         return 0;
     }
 
-    StartGpuWarmup();  // seulement si cette instance affiche une fenêtre
-
     int code = 1;
     {
         Viewer viewer;
-        if (viewer.Create(inst, show, path)) code = viewer.Run();
+        if (viewer.Create(inst, show, launch.image, launch.updatedFrom)) code = viewer.Run();
     }
     CoUninitialize();
     return code;

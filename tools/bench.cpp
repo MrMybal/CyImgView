@@ -80,25 +80,11 @@ int wmain(int argc, wchar_t** argv) {
     i18n::Init(ParentOf(exe), L"");  // messages du décodeur dans la langue de Windows
     Decoder dec;
     dec.Init(ParentOf(exe));
-    if (!wcscmp(argv[1], L"update-check") && argc > 2) {  // test : update-check propriétaire/dépôt [version]
-        ReleaseInfo rel;
-        std::wstring err;
-        UpdateStatus st = CheckForUpdate(argv[2], argc > 3 ? argv[3] : CYIMG_VERSION_WSTR, rel, err);
-        wprintf(L"statut=%ls tag=%ls version=%ls\nasset=%ls (%llu octets)\nurl=%ls\nsha256=%ls\nerreur=%ls\n",
-                st == UpdateStatus::Available ? L"disponible" : st == UpdateStatus::UpToDate ? L"à jour" : L"erreur",
-                rel.tag.c_str(), rel.version.c_str(), rel.assetName.c_str(), rel.assetSize, rel.assetUrl.c_str(),
-                rel.sha256.c_str(), err.c_str());
-        if (st == UpdateStatus::Available && argc > 4) {  // + chemin : télécharge aussi l'archive
-            bool ok = DownloadUpdate(rel, argv[4], [](uint64_t, uint64_t) { return true; }, err);
-            wprintf(L"téléchargement : %ls %ls\n", ok ? L"OK" : L"ÉCHEC", err.c_str());
-        }
-        return st == UpdateStatus::Error ? 1 : 0;
-    }
-    if (!wcscmp(argv[1], L"update-install") && argc > 3) {  // test : update-install archive.zip dossier
-        std::wstring err;
-        bool ok = InstallUpdate(argv[2], argv[3], err);
-        wprintf(L"installation : %ls %ls\n", ok ? L"OK" : L"ÉCHEC", err.c_str());
-        return ok ? 0 : 1;
+    if (!wcscmp(argv[1], L"update-check")) {
+        auto installation=cyupdate::Inspect(argc>2 ? std::filesystem::path(argv[2]) : cyupdate::ModuleDirectory());
+        auto result=cyupdate::Run(installation,{L"check"});
+        wprintf(L"code=%d latest=%ls message=%ls\n",result.code,result.version.c_str(),result.message.c_str());
+        return result.valid && (result.Ok() || result.Available()) ? 0 : 1;
     }
     if (!wcscmp(argv[1], L"convert")) {
         if (argc < 4) return 2;

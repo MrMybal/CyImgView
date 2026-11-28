@@ -3,6 +3,11 @@ build/
 out/
 *.user
 dist/
+.cyinstaller-work/
+__pycache__/
+publisher.key
+*.pfx
+*.p12
 
 # Fichiers sources du logo (docs/logo.png et src/app.ico en sont générés)
 /cyimgview-logo-*.png

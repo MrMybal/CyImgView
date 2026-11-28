@@ -4,7 +4,7 @@ title: Appliquer des effets
 description: Prévisualisez un effet, choisissez sa cible, puis appliquez-le ou annulez-le.
 section: Guides
 order: 60
-sourceRevision: 2
+sourceRevision: 3
 parent: edit
 ---
 
@@ -34,5 +34,5 @@ Réglez les curseurs et utilisez Aperçu pour comparer. **Appliquer** ou Entrée
 ```
 
 ```diagram
-{"type": "flow", "title": "Prévisualiser avant de valider", "nodes": [{"id": "0", "label": "Choisir la cible", "x": 0, "y": 20, "width": 215}, {"id": "1", "label": "Régler + prévisualiser", "x": 245, "y": 20, "width": 215}, {"id": "2", "label": "Appliquer ou annuler", "x": 490, "y": 20, "width": 215}], "edges": [{"from": "0", "to": "1"}, {"from": "1", "to": "2"}]}
+{"type":"flow","title":"Prévisualiser avant de valider","nodes":[{"id":"0","label":"Choisir la cible","x":0,"y":20,"width":215},{"id":"1","label":"Régler + prévisualiser","x":245,"y":20,"width":215},{"id":"2","label":"Appliquer ou annuler","x":490,"y":20,"width":215}],"edges":[{"from":"0","to":"1"},{"from":"1","to":"2"}],"description":"Choisissez la cible de l’effet, réglez-le dans l’aperçu, puis appliquez-le ou annulez."}
 ```

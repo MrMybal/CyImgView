@@ -9,6 +9,7 @@
 // distances en pixels se multiplient par img->scale (aperçu réduit).
 
 #include "cyimg_edit_plugin.h"
+#include "cyimg_export.h"
 
 #include <algorithm>
 #include <cmath>
@@ -166,4 +167,4 @@ const CyImgEditPlugin kPlugin = {
 
 }  // namespace
 
-extern "C" __declspec(dllexport) const CyImgEditPlugin* CyImg_GetEditPlugin(const CyImgEditHost*) { return &kPlugin; }
+CYIMG_PLUGIN_EXPORT const CyImgEditPlugin* CyImg_GetEditPlugin(const CyImgEditHost*) { return &kPlugin; }

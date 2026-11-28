@@ -2,28 +2,28 @@
 id: troubleshooting
 title: Dépannage
 description: Résolvez les problèmes courants de couleurs, calques, peinture et fichiers.
-section: Guides
+section: Assistance
 order: 125
-sourceRevision: 2
+sourceRevision: 3
 ---
 
 
 ## Trouver une solution {#problems}
 
-| Problème | À essayer |
-|---|---|
-| Le glissement déplace un calque | Le bouton **droit** déplace la vue ; V et le glissement gauche déplacent le contenu. |
-| L’image reste en noir et blanc | [Annuler le mode ou son application](doc:black-white#cancel). |
-| Impossible de peindre un texte ou une forme | Créez un calque de pixels ou convertissez l’objet dans le menu de son calque. |
-| La peinture semble invisible | Vérifiez calque actif, œil, opacité, édition du masque et sélection. |
-| Un shader manque | Consultez son `.hlsl.errors.txt`, corrigez le contrat et redémarrez. |
-| Une image ne s’ouvre pas | Vérifiez [formats et limites](doc:formats#formats), puis essayez un export original. |
-| Créer est désactivé | Vérifiez dimensions et nombre total de pixels. |
-| Les objets modifiables ont disparu après export | Rouvrez le `.cyimg` ; PNG/JPEG sont aplatis. |
+| Problème | Vérification et solution | Résultat attendu |
+|---|---|---|
+| Le glissement déplace un calque | Le bouton **droit** déplace la vue ; V et le glissement gauche déplacent le contenu. | La vue se déplace et le calque reste en place. |
+| L’image reste en noir et blanc | [Annuler le mode ou son application](doc:black-white#cancel). | Les couleurs réapparaissent. |
+| Impossible de peindre un texte ou une forme | Créez un calque de pixels ou convertissez l’objet dans le menu de son calque. | Le pinceau laisse une trace sur le calque de pixels. |
+| La peinture semble invisible | Vérifiez calque actif, œil, opacité, édition du masque et sélection. | Le trait apparaît dans la zone de travail. |
+| Un shader manque | Consultez son `.hlsl.errors.txt`, corrigez le contrat et redémarrez. | Le shader figure dans la galerie. |
+| Une image ne s’ouvre pas | Vérifiez [formats et limites](doc:formats#formats), puis essayez un export original. | Un fichier compatible s’affiche. |
+| Créer est désactivé | Vérifiez dimensions et nombre total de pixels. | Le bouton Créer devient disponible. |
+| Les objets modifiables ont disparu après export | Rouvrez le `.cyimg` ; PNG/JPEG sont aplatis. | Les objets et calques sont à nouveau modifiables. |
 
 ## Aide locale manquante {#help}
 
-Gardez le dossier **Documentation** complet à côté de `CyImgView.exe`. Copiez toute la distribution portable, pas seulement l’exécutable ou `index.html`. Réinstallez ou extrayez la distribution complète si F1 indique une aide manquante. La lecture demande un navigateur moderne et JavaScript, mais aucun serveur ni connexion Internet.
+Ouvrez `Documentation/Documentation.html` depuis le dossier de l’application. Si l’aide est absente ou s’affiche sans mise en forme, réinstallez l’application ou extrayez de nouveau l’archive portable complète. Vérifiez que `DocData/` se trouve à côté du fichier HTML. Une fois l’aide restaurée, **F1** ouvre la rubrique correspondant à la fenêtre active.
 
 ## Notes et positions de lecture {#storage}
 

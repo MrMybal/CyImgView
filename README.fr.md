@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>GNU GPL v3.0</strong></a></p>
-      <p><sub>Version</sub><br><a href="docs/releases/1.11.1.md#français"><strong>1.11.1</strong></a><br><strong>Développement actif</strong></p>
-      <p><a href="https://github.com/MrMybal/CyImgView/releases/download/v1.11.1/CyImgView-1.11.1-Setup.exe"><strong>Télécharger</strong></a><br><sub>Windows x64 · installeur</sub><br><a href="https://github.com/MrMybal/CyImgView/releases/download/v1.11.1/CyImgView-1.11.1-win64.zip">ZIP portable</a></p>
+      <p><sub>Version</sub><br><a href="CHANGELOG.md#1120---2026-11-27"><strong>1.12.0</strong></a><br><strong>Développement actif</strong></p>
+      <p><a href="https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-win-x64-setup.exe"><strong>Télécharger</strong></a><br><sub>Windows x64 · installeur</sub><br><a href="https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-win-x64-portable.zip">ZIP portable</a></p>
     </td>
   </tr>
 </table>
@@ -22,9 +22,11 @@
 
 Une visionneuse Windows native avec un éditeur pratique pour les photographes, les artistes et le travail quotidien sur les images. Parcourez un dossier, examinez les pixels, peignez, annotez, réglez une photo et enregistrez des projets modifiables.
 
-> **Développement actif · 1.11.1**
->
-> L’installeur et le ZIP portable Windows x64 sont disponibles. Cette version ajoute un éditeur de métadonnées avec recherche, un moteur natif et une API de plugins de lecture/écriture. L’écriture dépend du format et du groupe de métadonnées. Consultez les [changements et limites documentées](docs/releases/1.11.1.md#français).
+> **CyImgView 1.12.0** utilise CyInstaller en mode GitHub avec HTTPS et SHA-256. Pour le premier passage, suivez la [migration manuelle](.CyDocBuild/manual/fr/updates.md#migration). Les copies portables utilisent leur propre moteur et conservent leurs réglages dans `UserData`.
+
+> **Préversion native Linux x64 dans les sources 1.12.0.** Bureau Qt 6, projets `.cyimg` modifiables, calques/masques, effets CPU et plugins de métadonnées. [Manuel Linux](https://mrmybal.github.io/CyImgView/Documentation.html#/fr/linux) · [Compilation et validation](tools/README-linux.md). La collection de codecs/plugins est moins complète que sous Windows.
+
+Linux x64 (préversion) · [Installeur .run](https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-linux-x64-setup.run) · [Paquet .deb](https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-linux-x64.deb) · [ZIP portable](https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-linux-x64-portable.zip)
 
 [![CyImgView affichant un paysage, avec la barre d’outils et la pellicule du dossier](.CyDocBuild/assets/screenshots/viewer-fr.png)](.CyDocBuild/assets/screenshots/viewer-fr.png)
 
@@ -97,7 +99,7 @@ Cliquez sur une capture pour l’ouvrir en grand.
 
 <a id="manuel-utilisateur"></a>
 
-Appuyez sur **F1** ou **?** pour l’aide contextuelle. Le [manuel illustré CyDoc](https://mrmybal.github.io/CyImgView/Documentation.html#/fr/overview) comprend navigation, recherche, captures, schémas et comparaisons d’images. L’application ouvre `Documentation/Documentation.html` sans serveur ni connexion Internet ; les autres langues d’interface utilisent le manuel anglais.
+Appuyez sur **F1** ou **?** pour l’aide contextuelle. Le [manuel illustré CyDoc](https://mrmybal.github.io/CyImgView/Documentation.html#/fr/overview) utilise CyDoc 0.2.0 et propose des parcours guidés, une recherche par section, des captures annotées, des schémas agrandissables et des comparaisons d’images. L’application ouvre `Documentation/Documentation.html` sans serveur ni connexion Internet ; les autres langues d’interface utilisent le manuel anglais.
 
 ---
 
@@ -105,7 +107,7 @@ Appuyez sur **F1** ou **?** pour l’aide contextuelle. Le [manuel illustré CyD
 
 Les versions publiées sont destinées à **Windows x64**. L’exécutable principal utilise C++ natif et les API graphiques de Windows ; Node.js, Python et un environnement d’exécution distinct ne sont pas nécessaires pour utiliser l’application. Gardez les plugins fournis, dont la bibliothèque d’exécution OpenMP du plugin RAW.
 
-1. [Téléchargez l’installeur 1.11.1](https://github.com/MrMybal/CyImgView/releases/download/v1.11.1/CyImgView-1.11.1-Setup.exe) ou le [ZIP portable](https://github.com/MrMybal/CyImgView/releases/download/v1.11.1/CyImgView-1.11.1-win64.zip).
+1. [Téléchargez l’installeur 1.12.0](https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-win-x64-setup.exe) ou le [ZIP portable](https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-win-x64-portable.zip).
 2. Lancez l’installeur pour une installation par utilisateur sans droits administrateur, ou extrayez **toute** l’archive portable.
 3. Lancez **CyImgView.exe**. En version portable, gardez `plugins/` et **tout le dossier `Documentation/`** à côté de l’exécutable.
 
@@ -130,7 +132,7 @@ npm --prefix .CyDocBuild ci --no-audit --no-fund
 
 Les sources des bibliothèques de décodage natives sont déjà dans `third_party/` ; le tableau ci-dessous indique leurs rôles. La dépendance CyDoc est figée dans `.CyDocBuild/vendor/` et npm installe ses outils de génération. Seuls les modules image et gallery du lecteur sont exportés, sans Three.js. Node.js sert à générer le manuel, pas à le consulter.
 
-Les fichiers produits se trouvent dans `build/Release/bin/`. Pour créer un installeur et une archive portable, lancez `./tools/package.ps1` ; il effectue une compilation Release complète et inclut tout le manuel hors ligne. Voir le [script de compilation](build.ps1), la [configuration CMake](CMakeLists.txt) et l’[outillage documentaire](.CyDocBuild/README.md).
+Les fichiers produits se trouvent dans `build/Release/bin/`. Les compilations ordinaires sont explicitement destinées au développement, avec mises à jour désactivées. Utilisez `./build.ps1 -Distribution` pour une distribution. `./tools/package.ps1` génère les installeurs et le ZIP portable géré avec le moteur CyInstaller correspondant ; voir le [guide de maintenance CyInstaller](tools/README-cyinstaller.md). Le manuel CyDoc hors ligne complet reste inclus.
 
 </details>
 
@@ -144,6 +146,7 @@ Les fichiers produits se trouvent dans `build/Release/bin/`. Pour créer un inst
 
 | Bibliothèque · sources | Licence · texte | Utilisation / périmètre |
 | --- | --- | --- |
+| [Qt 6 — Linux](tools/README-linux.md) | LGPL/GPL et notices des composants fournies dans le paquet Linux | Interface, rendu et codecs Linux natifs ; versions exactes dans `resources/linux-build.json`. |
 | [LibRaw](third_party/LibRaw) | [LGPL-2.1](third_party/LibRaw/LICENSE.LGPL) OR [CDDL-1.0](third_party/LibRaw/LICENSE.CDDL); [notices des composants](third_party/LibRaw/COPYRIGHT) | Décodage RAW dans le plugin `raw` fourni. |
 | [libwebp](third_party/libwebp) | [BSD-3-Clause](third_party/libwebp/COPYING) + [concession de brevets](third_party/libwebp/PATENTS) | WebP fixe et animé dans le plugin `webp`. |
 | [libheif](third_party/libheif) | [LGPL-3.0 licence de la bibliothèque](third_party/libheif/COPYING) | Conteneurs HEIF/HEIC/AVIF dans le plugin `heif`. |
@@ -159,13 +162,15 @@ Les fichiers produits se trouvent dans `build/Release/bin/`. Pour créer un inst
 | [Exiv2 0.28.9](third_party/exiv2) | [GPL-2.0-or-later](third_party/exiv2/LICENSE.txt) ; SDK XMP intégré [BSD-3-Clause](third_party/exiv2/doc/COPYING-XMPSDK) | Fournisseur natif de métadonnées : EXIF, IPTC, XMP, GPS, commentaires et ICC. |
 | [Expat 2.10.0](third_party/expat/expat) | [MIT](third_party/expat/expat/COPYING) | Lecture XML locale des métadonnées XMP. |
 | [zlib 1.3.2](third_party/zlib) | [Licence zlib](third_party/zlib/LICENSE) | Métadonnées PNG compressées. |
+| [Client CyInstaller](third_party/cyinstaller-client) / [notices du moteur](.cyinstaller/notices) | [MIT](third_party/cyinstaller-client/LICENSE) ; notices propres aux dépendances du moteur | Installation et mises à jour avec vérification SHA-256 ; moteur fourni par le setup. |
+| [nlohmann/json 3.11.3](third_party/nlohmann) | [MIT](third_party/nlohmann/LICENSE.MIT) | Lecture du protocole JSON CyInstaller. |
 | [Microsoft OpenMP](plugins/raw/plugin.cmake) | [Conditions de redistribution Visual Studio](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution#visual-c-runtime-files) | `vcomp140.dll`, fourni pour LibRaw multithread. |
 
 ### Documentation, génération et outils de maintenance
 
 | Bibliothèque · sources | Licence · texte | Utilisation / périmètre |
 | --- | --- | --- |
-| [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc/tree/6ddf9a582defb2f11fbb3f992afef6f98dcadc93) | [MIT](https://github.com/MrMybal/CyDoc/blob/6ddf9a582defb2f11fbb3f992afef6f98dcadc93/LICENSE) | Paquet local figé pour la génération et lecteur hors ligne fourni ; image/gallery uniquement, sans Three.js. |
+| [CyDoc 0.2.0](https://github.com/MrMybal/CyDoc/tree/9837f815cdaa67e3206f68e15d04f4700f040dbf) | [MIT](https://github.com/MrMybal/CyDoc/blob/9837f815cdaa67e3206f68e15d04f4700f040dbf/LICENSE) | Paquet local figé pour la génération et lecteur hors ligne fourni ; image/gallery uniquement, sans Three.js. |
 | [marked 17.0.6](https://github.com/markedjs/marked) | [MIT](https://github.com/markedjs/marked/blob/v17.0.6/LICENSE.md) | Compilation Markdown par CyDoc pendant la génération. |
 | [PrismJS 1.30.0](https://github.com/PrismJS/prism) | [MIT](https://github.com/PrismJS/prism/blob/v1.30.0/LICENSE) | Coloration du code par CyDoc pendant la génération. |
 | [esbuild 0.25.12](https://github.com/evanw/esbuild) | [MIT](https://github.com/evanw/esbuild/blob/v0.25.12/LICENSE.md) | Assemblage du lecteur par CyDoc pendant la génération. |

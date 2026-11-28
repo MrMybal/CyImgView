@@ -1,5 +1,9 @@
+/* Native plugins: Windows x64 DLL, Linux x64 .so; compile for each platform.
+ * Export with CYIMG_PLUGIN_EXPORT from cyimg_export.h.
+ * ABI wchar_t strings use UTF-16 on Windows and UTF-32 on Linux.
+ */
 /* CyImgView metadata providers, C ABI v1. Drop the DLL in plugins/.
- * UTF-16 strings, borrowed for the duration of a callback; the host copies them.
+ * Native wchar_t strings, borrowed for the duration of a callback; the host copies them.
  * Calls to one provider are serialized. Do not retain host/context pointers.
  * read() must report every supported field, including duplicates and raw values.
  * write() receives a PRIVATE COPY, never the user's original. Preserve pixels and

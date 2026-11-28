@@ -1,0 +1,8 @@
+# The Linux image contains build dependencies only. Sources/payload are mounted.
+*
+!tools/
+tools/*
+!tools/linux/
+tools/linux/*
+!tools/linux/Containerfile
+!tools/linux/install_build_dependencies.sh

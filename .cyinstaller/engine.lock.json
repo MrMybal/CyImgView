@@ -1,0 +1,14 @@
+{
+  "repository": "MrMybal/CyInstaller",
+  "revision": "410d520f2f7298f61f8046b27d1e7ce0f338a37a",
+  "version": "0.1.0",
+  "protocol": 1,
+  "distribution": "github-release",
+  "cyui_repository": "MrMybal/CyUI",
+  "cyui_revision": "14e1c6f02e4ac779c9cb12e9e83e4cc9c134cade",
+  "tag": "v0.1.0",
+  "sha256": {
+    "cyinstall-win-x64.zip": "d7101dea81fcc572ceb12033638ec3a2367d02dc5f28fe80424b25193e2ae43d",
+    "cyinstall-linux-x64.zip": "139e5720dc2ce44e4664db1a3dc7f549908bbeb104bcd263be435118ae92edd6"
+  }
+}

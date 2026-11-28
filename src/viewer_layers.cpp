@@ -680,7 +680,8 @@ void Viewer::LayerCommand(EditCmd cmd, int arg) {
 
 D2D1_RECT_F Viewer::LayersPanelRect(float cw, float ch) const {
     const float s = m_scale;
-    return D2D1::RectF(cw - 246 * s, 100 * s, cw - 10 * s, std::max(160 * s, ch - 12 * s));
+    const auto r = cyimg::presentation::layers(cw,ch,s);
+    return D2D1::RectF(r.left,r.top,r.right,r.bottom);
 }
 
 void Viewer::DrawLayersPanel(float cw, float ch) {

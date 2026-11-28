@@ -4,7 +4,7 @@ title: Confidentialité et fichiers locaux
 description: Comprenez les réglages locaux, les fichiers temporaires et les connexions de mise à jour.
 section: Guides
 order: 120
-sourceRevision: 2
+sourceRevision: 3
 parent: settings
 ---
 
@@ -12,10 +12,7 @@ parent: settings
 ## Confidentialité et fichiers locaux {#privacy}
 
 - **Aucune télémétrie**, aucun compte, aucune publicité.
-- **Seule connexion réseau** : la recherche de mise à jour, qui interroge l'API publique de GitHub
-  (`api.github.com/repos/MrMybal/CyImgView/releases/latest`) au plus une fois toutes les 20 h, puis
-  télécharge l'archive de la release si vous acceptez la mise à jour. Aucune donnée personnelle
-  n'est envoyée (en-tête `User-Agent: CyImgView/<version>`). Désactivable dans les Paramètres.
+- **Connexions facultatives de mise à jour** : CyInstaller installé interroge les releases publiques de GitHub et télécharge les métadonnées signées, le moteur et les paquets applicatifs. La recherche automatique est limitée à un intervalle de 20 heures et se désactive dans les Paramètres. Images, documents et réglages ne sont pas envoyés. GitHub reçoit les informations habituelles des requêtes, dont votre adresse IP. Les résultats hors ligne issus du cache sont signalés. Les copies portables/de développement ne recherchent pas automatiquement les mises à jour.
 - **Fichiers locaux** : réglages dans `%APPDATA%\CyImgView\settings.ini` (et `develop_last.ini`
   pour les réglages du mode Développement), journal de plantage éventuel dans
   `%LOCALAPPDATA%\CyImgView\crash.txt` (jamais envoyé), exports temporaires de « Ouvrir avec »
@@ -24,6 +21,9 @@ parent: settings
   jamais affichées.
 - « Ouvrir avec » ne lance que les applications que vous avez choisies ou que Windows associe au
   format.
+
+
+CyInstaller conserve les reçus d’installation, le cache des mises à jour et l’état de récupération sous `%LOCALAPPDATA%\CyInstaller`, ou leur équivalent pour tous les utilisateurs. Son moteur installé se trouve dans `_cyinstall`. Ces éléments concernent l’installation, pas vos documents image.
 
 ## Manuel local {#manual}
 

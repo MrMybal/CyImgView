@@ -1,4 +1,5 @@
 #include "new_document_dialog.h"
+#include "presentation.h"
 #include "i18n.h"
 #include "help.h"
 #include <dwmapi.h>
@@ -12,15 +13,8 @@ namespace newdoc {
 namespace {
 constexpr COLORREF bg=RGB(24,25,29), panel=RGB(30,32,37), card=RGB(37,40,46);
 constexpr COLORREF ink=RGB(238,241,246), muted=RGB(156,166,180), accent=RGB(77,161,235);
-struct Template { const char* key; unsigned w,h; };
-constexpr Template templates[3][6]={
-    {{"newdoc.hd",1920,1080},{"newdoc.4k",3840,2160},{"newdoc.square",1080,1080},
-     {"newdoc.portrait",1080,1350},{"newdoc.story",1080,1920},{"newdoc.banner",2560,1440}},
-    {{"newdoc.landscape",3000,2000},{"newdoc.portrait",2000,3000},{"newdoc.standard",2400,1800},
-     {"newdoc.square",2400,2400},{"newdoc.panorama",3600,1200},{"newdoc.wallpaper",2560,1600}},
-    {{"newdoc.a4",2480,3508},{"newdoc.a4wide",3508,2480},{"newdoc.a5",1748,2480},
-     {"newdoc.a3",3508,4961},{"newdoc.letter",2550,3300},{"newdoc.postcard",1181,1748}}
-};
+constexpr auto& templates = cyimg::presentation::templates;
+
 struct State {
     Options options;
     int category=0, selected=0;

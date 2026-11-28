@@ -1,0 +1,1519 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MrMybal/CyInstaller/main/schema/cyinstaller.schema.json",
+  "schema_version": 1,
+  "app": {
+    "id": "mrmybal.cyimgview",
+    "name": "CyImgView",
+    "file_name": "CyImgView",
+    "publisher": "CyberAlien",
+    "description": {
+      "en": "Native image viewer and editor with layers, effects and metadata tools.",
+      "fr": "Visionneuse et éditeur d’images natif avec calques, effets et outils de métadonnées."
+    },
+    "homepage": "https://mrmybal.github.io/CyImgView/",
+    "icon": "assets/app.ico",
+    "license": "assets/LICENSE.txt"
+  },
+  "source": {
+    "github": "MrMybal/CyImgView"
+  },
+  "platforms": {
+    "windows": {
+      "archs": [
+        "x64"
+      ],
+      "min_os": "10.0.17763",
+      "main_executable": "CyImgView.exe"
+    },
+    "linux": {
+      "archs": [
+        "x64"
+      ],
+      "min_os": "Ubuntu 22.04+ / glibc 2.35+",
+      "main_executable": "CyImgView"
+    }
+  },
+  "install": {
+    "scopes": [
+      "user",
+      "machine"
+    ],
+    "default_scope": "user",
+    "default_dir": {
+      "user": "{programs}/CyImgView-CyInstaller",
+      "machine": "{programfiles}/CyImgView-CyInstaller"
+    },
+    "allow_custom_dir": true,
+    "launch_after_install": true
+  },
+  "paths": {
+    "config": "{appdata}/CyImgView",
+    "data": "{localappdata}/CyImgView/data",
+    "cache": "{temp}/CyImgView",
+    "logs": "{localappdata}/CyImgView/logs",
+    "extra": [
+      {
+        "path": "{localappdata}/CyImgView/crash.txt",
+        "category": "logs"
+      }
+    ]
+  },
+  "files": {
+    "mutable": [
+      "plugins/effects/**"
+    ],
+    "exclude": []
+  },
+  "options": [
+    {
+      "id": "target_os",
+      "type": "string",
+      "default": "{os}",
+      "modifiable": false,
+      "when": {
+        "any": []
+      }
+    }
+  ],
+  "prerequisites": [],
+  "integration": {
+    "shortcuts": [
+      {
+        "location": "start_menu",
+        "name": "CyImgView",
+        "target": "{install_dir}/CyImgView.exe",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "location": "desktop",
+        "name": "CyImgView",
+        "target": "{install_dir}/CyImgView.exe",
+        "option": "desktop_shortcut",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "location": "start_menu",
+        "name": "CyImgView",
+        "target": "{install_dir}/CyImgView",
+        "icon": "{install_dir}/resources/app.png",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "location": "desktop",
+        "name": "CyImgView",
+        "target": "{install_dir}/CyImgView",
+        "icon": "{install_dir}/resources/app.png",
+        "option": "desktop_shortcut",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      }
+    ],
+    "file_associations": [
+      {
+        "extension": ".cyimg",
+        "prog_id": "CyImgView.ManagedProject",
+        "description": "CyImg editable image project",
+        "icon": "{install_dir}/CyImgView.exe,-101",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jpg",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jpeg",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jpe",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jfif",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".png",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".gif",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".bmp",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".dib",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".tif",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".tiff",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".ico",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".webp",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".heic",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".heif",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".avif",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jxr",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".wdp",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".dds",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".cr2",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".cr3",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".crw",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".nef",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".nrw",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".arw",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".srf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".sr2",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".dng",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".raf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".rw2",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".orf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pef",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".srw",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".x3f",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".3fr",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".iiq",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".erf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".kdc",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".mrw",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".uasset",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".tga",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".avifs",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".heics",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".heifs",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".hif",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jxl",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jp2",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".j2k",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".j2c",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jpc",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jpf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jpx",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jph",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".jhc",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".exr",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".hdr",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".rgbe",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pfm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pbm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pgm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".ppm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pnm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pam",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pcx",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".xbm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".xpm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".iff",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".lbm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".ilbm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".fits",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".fit",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".fts",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".icns",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pct",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pict",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".dcm",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".dicom",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".psd",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".psb",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".kra",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".ora",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".xcf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".clip",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".indd",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".eps",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".epsf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".cdr",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".afphoto",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".afdesign",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".afpub",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".svg",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".svgz",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".pdf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".ai",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".wmf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".emf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".emz",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".wmz",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".dxf",
+        "prog_id": "CyImgView.ManagedImage",
+        "command": "\"{install_dir}/CyImgView.exe\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "win"
+        }
+      },
+      {
+        "extension": ".cyimg",
+        "prog_id": "CyImgView.LinuxProject",
+        "description": "CyImg editable image project",
+        "icon": "{install_dir}/resources/cyimg-document.svg",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".jpg",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".jpeg",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".jpe",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".png",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".gif",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".bmp",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".tif",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".tiff",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".webp",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".svg",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".svgz",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".ico",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".icns",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".tga",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".pbm",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".pgm",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".ppm",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".xbm",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".xpm",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".wbmp",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".cr2",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".cr3",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".nef",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".nrw",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".arw",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".dng",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".orf",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".raf",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".rw2",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".pef",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".srw",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".raw",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".3fr",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".erf",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".mos",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".mrw",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".mef",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".kdc",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".dcr",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".sr2",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      },
+      {
+        "extension": ".srf",
+        "prog_id": "CyImgView.LinuxImage",
+        "description": "Image",
+        "icon": "{install_dir}/resources/app.png",
+        "command": "\"{install_dir}/CyImgView\" \"%1\"",
+        "when": {
+          "option": "target_os",
+          "equals": "linux"
+        }
+      }
+    ],
+    "registry": []
+  },
+  "update": {
+    "channels": [
+      "stable",
+      "beta"
+    ],
+    "default_channel": "stable",
+    "check_interval_hours": 20,
+    "auto_download": false,
+    "confirm_startup": true,
+    "confirm_attempts": 3
+  },
+  "portable": {
+    "windows": true,
+    "linux": true,
+    "config": "UserData/config",
+    "data": "UserData/data",
+    "cache": "UserData/cache",
+    "logs": "UserData/logs",
+    "preserve": ["Projects"]
+  },
+  "linux_packages": {
+    "run": true,
+    "deb": {
+      "enabled": true,
+      "package": "cyimgview",
+      "maintainer": "CyberAlien",
+      "depends": "libc6 (>= 2.35), libcurl4 | libcurl4t64",
+      "section": "graphics"
+    }
+  },
+  "signing": {
+    "mode": "github"
+  },
+  "processes": {
+    "close_strategy": "graceful",
+    "graceful_timeout_s": 30,
+    "extra_names": []
+  }
+}

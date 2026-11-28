@@ -4,7 +4,7 @@ title: Privacy and local files
 description: Understand local settings, temporary files and optional update connections.
 section: Guides
 order: 120
-revision: 2
+revision: 3
 parent: settings
 ---
 
@@ -12,10 +12,7 @@ parent: settings
 ## Privacy and local files {#privacy}
 
 - **No telemetry**, account or advertising.
-- **Only network connection**: update checking against the public GitHub API
-  (`api.github.com/repos/MrMybal/CyImgView/releases/latest`), at most every 20 hours, followed
-  by the release archive download if you accept the update. No personal data is sent
-  (`User-Agent: CyImgView/<version>`). Disable it in Settings.
+- **Optional update connections**: installed CyInstaller queries public GitHub releases and downloads signed metadata, engine and application packages. Automatic checks are limited to a 20-hour interval; disable them in Settings. Images, documents and settings are not uploaded. GitHub sees normal network request information, including your IP address. Offline cached results are identified. Portable/development builds make no automatic update requests.
 - **Local files**: settings in `%APPDATA%\CyImgView\settings.ini` (and `develop_last.ini`
   for Develop settings), optional crash log in `%LOCALAPPDATA%\CyImgView\crash.txt`
   (never sent), and temporary “Open with” exports in `%TEMP%\CyImgView` (deleted after 24 hours).
@@ -23,6 +20,9 @@ parent: settings
 - “Open with” launches only applications you selected or that Windows associates with the format.
 
 
+
+
+CyInstaller keeps installation receipts, update cache and recovery state under `%LOCALAPPDATA%\CyInstaller`, or the machine-wide equivalent. Its installed engine is in `_cyinstall`. These are installation data, not image documents.
 
 ## Local manual {#manual}
 

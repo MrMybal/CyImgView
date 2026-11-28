@@ -4,7 +4,7 @@ title: Installer et créer des extensions
 description: Installez des extensions locales de formats, d’outils, d’effets et d’actions.
 section: Extensions
 order: 170
-sourceRevision: 3
+sourceRevision: 4
 ---
 
 
@@ -31,7 +31,7 @@ Les fournisseurs de métadonnées ajoutent des lecteurs typés et des moteurs d�
 L’API C existante peut accueillir de futurs outils d’amélioration. Aucun modèle IA, service distant ni magasin automatique de plugins n’est fourni. La référence API présente les signatures publiques et des exemples courts, sans publier les fichiers d’implémentation.
 
 ```diagram
-{"type": "flow", "title": "Points d’extension locaux", "nodes": [{"id": "0", "label": "CyImgView", "x": 0, "y": 20, "width": 215}, {"id": "1", "label": "Extensions DLL / HLSL", "x": 245, "y": 20, "width": 215}, {"id": "2", "label": "Images, outils, effets", "x": 490, "y": 20, "width": 215}], "edges": [{"from": "0", "to": "1"}, {"from": "1", "to": "2"}]}
+{"type":"flow","title":"Points d’extension locaux","nodes":[{"id":"0","label":"CyImgView","x":0,"y":20,"width":215},{"id":"1","label":"Extensions DLL / HLSL","x":245,"y":20,"width":215},{"id":"2","label":"Images, outils, effets","x":490,"y":20,"width":215}],"edges":[{"from":"0","to":"1"},{"from":"1","to":"2"}],"description":"Les extensions ajoutent des décodeurs d’images, des outils de retouche et des effets grâce aux interfaces de plugins."}
 ```
 
 ## Actions Ouvrir avec {#actions}

@@ -107,6 +107,6 @@ finally { await rm(activeConfig, { force: true }); }
 await cp(join(workspace, 'node_modules/cydoc/LICENSE'), join(output, 'DocData/CyDoc-LICENSE.txt'));
 await cp(join(root, 'LICENSE'), join(output, 'DocData/CyImgView-LICENSE.txt'));
 await writeFile(infoPath, JSON.stringify({ version, modules: config.modules, publicApiOnly: true,
-  cydoc: '0.1.0', commit: '6ddf9a582defb2f11fbb3f992afef6f98dcadc93', fingerprint }, null, 2));
+  cydoc: '0.2.0', commit: '9837f815cdaa67e3206f68e15d04f4700f040dbf', fingerprint }, null, 2));
 const { verifyManual } = await import('./verify.mjs'); await verifyManual(output);
 console.log(`CyImgView documentation ${version}: ${join(output, 'Documentation.html')}`);

@@ -21,8 +21,9 @@ The export is exactly `Documentation.html`, `DocAI.md` and `DocData/`. Open the 
 ## Authoring / Rédaction
 
 - `manual/en/` is the original and default language; `manual/fr/` is mandatory and complete. Share stable page IDs, explicit anchors and media IDs. Update `revision` and `sourceRevision` together after reviewing both translations.
+- Use `previous` and `next` for a guided reading path. Add localized expected results to tutorial steps.
 - Use `parent` and `section` for the navigation tree. Every page needs a helpful localized `description` for tooltips and search.
-- Keep images in `assets/`; use reviewed language-specific screenshots. Static diagrams compile to SVG.
+- Keep images in `assets/`; use reviewed language-specific screenshots. Static diagrams compile to SVG. Give each diagram a localized description and verify that it can be enlarged in the reader.
 - Only `image` and `gallery` are selected: annotated screenshots, zoom, image comparison and workspace collections. No video, GIF, graph, mesh or Three.js is needed by the current manual.
 - API references come from `api/catalog.json` plus explicit C ABI declarations in two SDK headers, imported with CyDoc's documented neutral-format API adapter. `generate_api.mjs` checks signatures and translated parameter descriptions; it is a narrow declaration extractor, not a C++ semantic parser. Never enable full-source export or copy implementation trees.
 - `internal/` holds developer notes and previous migration records, outside the content and asset roots.

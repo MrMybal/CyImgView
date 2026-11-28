@@ -5,7 +5,7 @@ description: Recherchez les champs EXIF, GPS, IPTC et XMP, modifiez leurs valeur
 section: Guides / Visionneuse
 parent: viewer
 order: 24
-sourceRevision: 1
+sourceRevision: 2
 ---
 
 ## Ouvrir l’espace de métadonnées {#metadata}
@@ -56,7 +56,7 @@ Pour les textes PNG, `/text` modifie ou supprime une occurrence du mot-clé. `/l
 L’enregistrement commence par copier la source dans un fichier de travail privé. Le fournisseur valide et écrit le lot ; celui livré avec l’application rouvre ensuite le résultat pour vérifier les valeurs demandées. L’application contrôle que la source n’a pas changé depuis sa lecture, puis la remplace de façon atomique et conserve **`fichier.ext.metadata-backup`**. Les sauvegardes suivantes sont numérotées. Pour retrouver un original déjà enregistré, conservez séparément le fichier modifié et restaurez la sauvegarde sous son nom d’origine. L’historique Annuler de l’éditeur d’image n’annule pas les écritures de métadonnées sur disque.
 
 ```diagram
-{"type":"flow","title":"Transaction d’enregistrement des métadonnées","nodes":[{"id":"source","label":"Source + changements en attente","x":0,"y":20,"width":210},{"id":"copy","label":"Copie privée + validation","x":240,"y":20,"width":230},{"id":"commit","label":"Écriture atomique + sauvegarde","x":500,"y":20,"width":265}],"edges":[{"from":"source","to":"copy"},{"from":"copy","to":"commit"}]}
+{"type":"flow","title":"Transaction d’enregistrement des métadonnées","nodes":[{"id":"source","label":"Source + changements en attente","x":0,"y":20,"width":210},{"id":"copy","label":"Copie privée + validation","x":240,"y":20,"width":230},{"id":"commit","label":"Écriture atomique + sauvegarde","x":500,"y":20,"width":265}],"edges":[{"from":"source","to":"copy"},{"from":"copy","to":"commit"}],"description":"L’application valide la copie modifiée avant de remplacer le fichier et conserve l’original en sauvegarde."}
 ```
 
 Enregistrer une copie conserve la source octet pour octet et garde les modifications en attente dans son espace de travail ; fermer puis abandonner ces changements ne supprime pas la copie enregistrée. L’écriture des métadonnées conserve les données d’image encodées et ne convertit pas le format. Les informations du système de fichiers et les champs décrivant le stockage des pixels, comme les dimensions, offsets et compressions, restent en lecture seule. Un format ou un tag propriétaire peut aussi être non modifiable ; l’éditeur présente les capacités réelles du fournisseur.

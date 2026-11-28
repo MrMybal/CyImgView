@@ -20,36 +20,10 @@ using namespace ui;
 
 namespace {
 
-enum ValFmt { kInt, kSigned, kPx, kDeg, kPct, kEv };
-struct FxParam {
-    const char* key;
-    float min, max, def;
-    int fmt;
-    bool sq;  // curseur quadratique (précision dans les petites valeurs)
-};
-struct FxDef {
-    const char* key;
-    int count;
-    FxParam p[3];
-};
+using namespace cyimg::presentation;
 enum FxId { kBrightContrast, kHueSat, kExposure, kGray, kSepia, kInvert, kBlur, kSharpen, kPixelate, kPosterize,
             kVignette, kEmboss, kTemperature };
-const FxDef kFx[] = {
-    {"edit.fx.brightness_contrast", 2, {{"edit.fx.p.brightness", -100, 100, 0, kSigned, false}, {"edit.fx.p.contrast", -100, 100, 0, kSigned, false}}},
-    {"edit.fx.hue_saturation", 3, {{"edit.fx.p.hue", -180, 180, 0, kDeg, false}, {"edit.fx.p.saturation", -100, 100, 0, kSigned, false},
-                                   {"edit.fx.p.lightness", -100, 100, 0, kSigned, false}}},
-    {"edit.fx.exposure", 1, {{"edit.fx.p.exposure", -200, 200, 0, kEv, false}}},
-    {"edit.fx.grayscale", 1, {{"edit.fx.p.intensity", 0, 100, 100, kPct, false}}},
-    {"edit.fx.sepia", 1, {{"edit.fx.p.intensity", 0, 100, 100, kPct, false}}},
-    {"edit.fx.invert", 1, {{"edit.fx.p.intensity", 0, 100, 100, kPct, false}}},
-    {"edit.fx.blur", 1, {{"edit.fx.p.radius", 0, 250, 8, kPx, true}}},
-    {"edit.fx.sharpen", 2, {{"edit.fx.p.amount", 0, 300, 100, kPct, false}, {"edit.fx.p.radius", 0.5f, 50, 2, kPx, true}}},
-    {"edit.fx.pixelate", 1, {{"edit.fx.p.block", 2, 200, 16, kPx, true}}},
-    {"edit.fx.posterize", 1, {{"edit.fx.p.levels", 2, 16, 4, kInt, false}}},
-    {"edit.fx.vignette", 2, {{"edit.fx.p.strength", 0, 100, 60, kPct, false}, {"edit.fx.p.size", 0, 100, 50, kPct, false}}},
-    {"edit.fx.emboss", 2, {{"edit.fx.p.height", 1, 100, 10, kInt, false}, {"edit.fx.p.direction", 0, 360, 135, kDeg, false}}},
-    {"edit.fx.temperature", 2, {{"edit.fx.p.temperature", -100, 100, 0, kSigned, false}, {"edit.fx.p.tint", -100, 100, 0, kSigned, false}}},
-};
+constexpr auto& kFx = effects;
 
 // Transformation affine des couleurs : sortie = m · entrée + o (RVB, alpha inchangé)
 struct ColorAff {
@@ -178,31 +152,7 @@ void Viewer::PrepareGallery() {
     if (m_edit.gallerySample) { PreparePluginGallery(); return; }
     // A common, opaque test scene makes effects comparable even on a blank document.
     constexpr uint32_t w = 240, h = 160;
-    std::vector<uint8_t> pixels(w * h * 4);
-    for (uint32_t y = 0; y < h; ++y) for (uint32_t x = 0; x < w; ++x) {
-        float r = 55 + y * .7f, g = 125 + y * .5f, b = 210 + y * .15f;
-        if ((int(x)-183)*(int(x)-183) + (int(y)-31)*(int(y)-31) < 18*18) { r=255; g=216; b=90; }
-        const float ridge = 77 + 17 * std::sin(x * .027f) + 9 * std::cos(x * .065f);
-        if (y > ridge) { r=45+y*.18f; g=112+y*.32f; b=81+y*.1f; }
-        if (y > 105 + 12 * std::sin(x * .032f)) { r=23+y*.15f; g=64+y*.36f; b=67+y*.18f; }
-        if (x>43 && x<96 && y>66 && y<112) { r=241; g=222; b=182; }
-        if (y>43 && y<72 && std::abs(int(x)-69)<(int(y)-43)*1.2f) { r=193; g=65; b=46; }
-        if (x>51 && x<65 && y>80 && y<97) { r=37; g=71; b=104; }
-        if (x>76 && x<87 && y>85 && y<112) { r=97; g=57; b=45; }
-        const float sphere = (x-172.0f)*(x-172.0f)+(y-106.0f)*(y-106.0f);
-        if (sphere<24*24) {
-            const float light = std::clamp(1.0f-std::sqrt((x-162.0f)*(x-162.0f)+(y-96.0f)*(y-96.0f))/55, .15f, 1.0f);
-            r=250*light; g=75*light; b=135*light;
-        }
-        if (y>=138 && y<149) {
-            constexpr uint32_t colors[] = {0xE94E4E,0xF3AC46,0xF1D967,0x64C783,0x50BCD1,0x5979D6,0xA078CB,0xED83B2};
-            const auto c=colors[std::min(7u,x/30)]; r=float(c>>16); g=float((c>>8)&255); b=float(c&255);
-        }
-        if (y>=149) { r=g=b=x*255.0f/(w-1); if (x>190) r=g=b=((x/2+y/2)%2)?230.0f:30.0f; }
-        auto* pixel=&pixels[(y*w+x)*4];
-        pixel[0]=uint8_t(std::clamp(b,0.0f,255.0f)); pixel[1]=uint8_t(std::clamp(g,0.0f,255.0f));
-        pixel[2]=uint8_t(std::clamp(r,0.0f,255.0f)); pixel[3]=255;
-    }
+    auto pixels = cyimg::presentation::gallerySample();
     auto sample=NewCanvas(w,h);
     if (!sample || FAILED(sample->CopyFromMemory(nullptr,pixels.data(),w*4))) return;
     const int savedFx = m_edit.fx;

@@ -4,7 +4,7 @@ title: Licenses and credits
 description: Read the application license and credits for bundled components.
 section: About
 order: 240
-revision: 2
+revision: 3
 ---
 
 
@@ -31,4 +31,4 @@ FITS, PCX…) use code written for this project.
 
 ## CyDoc {#cydoc}
 
-The local documentation reader uses CyDoc 0.1.0 under the MIT license. Its license is included as `CyDoc-LICENSE.txt` in `Documentation/DocData`. Only image and gallery readers are included; Three.js is not distributed.
+The local documentation reader uses CyDoc 0.2.0 under the MIT license. Its license is included as `CyDoc-LICENSE.txt` in `Documentation/DocData`. Only image and gallery readers are included; Three.js is not distributed.

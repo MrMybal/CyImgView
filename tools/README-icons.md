@@ -15,18 +15,11 @@ node tools/build_document_icon.mjs
 node tools/build_document_icon.mjs C:\path\to\node_modules\sharp
 ```
 
-The application keeps icon resource 1; document icon resource 101 is registered as
-`"CyImgView.exe",-101` under `CyImgView.Project`. The installer adds the native format to
-Open With and Default Apps. The installed application repairs this registration at startup
-after an automatic update. Portable copies do not change installed registrations.
-Existing defaults belonging to other applications and Explorer's `UserChoice` remain intact.
-Uninstall removes only CyImgView's native-format association.
+The application keeps icon resource 1; native documents retain resource 101. CyInstaller
+registers `CyImgView.ManagedProject` with `CyImgView.exe,-101`, separately from the legacy
+installer's `CyImgView.Project`. Built-in file associations provide Open With entries and
+preserve existing default handlers. Portable/developer copies do not alter registration.
 
-For isolated Windows registry and embedded-resource checks, configure with
-`-DCYIMG_SHELL_TESTS=ON`, build `CyImgView`, `CyImgViewSetup` and `cyimg_shell_tests`, then run:
-
-```powershell
-.\build\Release\bin\cyimg_shell_tests.exe .\build\Release\bin\CyImgView.exe
-```
-
-The test redirects HKCU to a disposable per-process registry hive, preserving real associations.
+Resource coverage is in `cyimg_updater_tests`; real installation/update/rollback/uninstall
+association checks run through `tools/test_cyinstaller.ps1` in its isolated sandbox. See the
+[CyInstaller integration guide](README-cyinstaller.md) for build and test commands.

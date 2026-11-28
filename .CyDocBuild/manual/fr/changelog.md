@@ -4,9 +4,16 @@ title: Quoi de neuf ?
 description: Découvrez les évolutions récentes pour le travail sur les images.
 section: À propos
 order: 250
-sourceRevision: 6
+sourceRevision: 7
 ---
 
+
+## 1.12.0 — Intégration de CyInstaller {#v1-12-0}
+
+- Les copies installées délèguent les mises à jour signées, la vérification, la fermeture normale, la relance et le retour arrière à CyInstaller. Le démarrage est enregistré avant les plugins puis confirmé après une initialisation réussie.
+- Configuration existante et projets modifiables sont conservés ; les effets HLSL personnels restent modifiables.
+- Le premier passage depuis l’ancien installeur nécessite un nouveau dossier vide et un setup manuel. Consultez le [guide de migration](updates.md#migration).
+- Cette version des sources est préparée localement ; les téléchargements publics restent sur la dernière release publiée jusqu’à publication.
 
 ## 1.11.1 — Distribution complète du runtime RAW {#v1-11-1}
 

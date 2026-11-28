@@ -53,3 +53,21 @@ test('only image and gallery are distributed, with the current wide-sidebar read
   assert.match(await readFile(join(output, 'Documentation.html'), 'utf8'), /DocData\/viewer.js/);
   assert.match(await readFile(join(output, 'DocData/viewer.css'), 'utf8'), /--sidebar-width:\s*330px/);
 });
+
+test('the bilingual quickstart has a guided path and accessible workflow diagram', async () => {
+  const { manifest } = await verifyManual(output);
+  for (const locale of ['en', 'fr']) {
+    const pages = manifest.pages.filter(page => page.locale === locale);
+    const start = pages.find(page => page.id === 'overview');
+    const guide = pages.find(page => page.id === 'quickstart');
+    const end = pages.find(page => page.id === 'export');
+    assert.equal(start.previous, '');
+    assert.equal(start.next, 'quickstart#open');
+    assert.equal(guide.previous, 'overview#start');
+    assert.equal(guide.next, 'export#project');
+    assert.equal(end.previous, 'quickstart#open');
+    assert.equal(end.next, '');
+    assert.match(guide.html, /<svg\b/);
+    assert.match(guide.html, /aria-describedby="diagram-description-quickstart-0"/);
+  }
+});

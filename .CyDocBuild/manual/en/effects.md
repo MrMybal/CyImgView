@@ -4,7 +4,7 @@ title: Apply image effects
 description: Preview an effect, choose its target, then apply or cancel it.
 section: Guides
 order: 60
-revision: 2
+revision: 3
 parent: edit
 ---
 
@@ -34,5 +34,5 @@ Change the sliders and use Preview to compare. **Apply** or Enter commits the ef
 ```
 
 ```diagram
-{"type": "flow", "title": "Preview before applying", "nodes": [{"id": "0", "label": "Choose target", "x": 0, "y": 20, "width": 215}, {"id": "1", "label": "Adjust + preview", "x": 245, "y": 20, "width": 215}, {"id": "2", "label": "Apply or cancel", "x": 490, "y": 20, "width": 215}], "edges": [{"from": "0", "to": "1"}, {"from": "1", "to": "2"}]}
+{"type":"flow","title":"Preview before applying","nodes":[{"id":"0","label":"Choose target","x":0,"y":20,"width":215},{"id":"1","label":"Adjust + preview","x":245,"y":20,"width":215},{"id":"2","label":"Apply or cancel","x":490,"y":20,"width":215}],"edges":[{"from":"0","to":"1"},{"from":"1","to":"2"}],"description":"Choose where the effect applies, adjust it in the preview, then apply or cancel."}
 ```

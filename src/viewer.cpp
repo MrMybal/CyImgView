@@ -120,16 +120,57 @@ void StartGpuWarmup() {
 // =============================================================================================
 // Création / boucle
 
-Viewer::~Viewer() { m_loader.reset(); }
+Viewer::~Viewer() { StopUpdater(); m_loader.reset(); }
 
-bool Viewer::Create(HINSTANCE inst, int show, const std::wstring& initialPath) {
+bool Viewer::Create(HINSTANCE inst, int show, const std::wstring& initialPath, const std::wstring& updatedFrom) {
     m_inst = inst;
-    wchar_t exe[MAX_PATH * 2];
-    GetModuleFileNameW(nullptr, exe, ARRAYSIZE(exe));
-    m_exeDir = ParentOf(exe);
-
+    m_exeDir = cyupdate::ModuleDirectory().wstring();
+    m_updatedFrom = updatedFrom;
+    m_initialPath = initialPath;
+    m_startShow = show;
     m_iniPath = SettingsIniPath();
+    m_initializing = true;
+    m_updater = std::make_unique<cyupdate::Client>(m_exeDir, CYIMG_DEVELOPMENT_BUILD != 0);
+    WNDCLASSEXW wc{sizeof(wc)};
+    wc.style = CS_DBLCLKS | CS_HREDRAW | CS_VREDRAW;
+    wc.lpfnWndProc = WndProc;
+    wc.hInstance = inst;
+    wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+    wc.hIcon = LoadIconW(inst, MAKEINTRESOURCEW(1));
+    wc.hIconSm = static_cast<HICON>(LoadImageW(inst, MAKEINTRESOURCEW(1), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON),
+                                               GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR));
+    wc.lpszClassName = kClassName;
+    RegisterClassExW(&wc);
 
+    UINT dpi = GetDpiForSystem();
+    m_hwnd = CreateWindowExW(WS_EX_ACCEPTFILES, kClassName, L"CyImgView", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT,
+                             CW_USEDEFAULT, MulDiv(1280, dpi, 96), MulDiv(820, dpi, 96), nullptr, nullptr, inst, this);
+    if (!m_hwnd) return false;
+    Trace(L"fenêtre créée");
+
+    BOOL dark = TRUE;
+    if (FAILED(DwmSetWindowAttribute(m_hwnd, 20, &dark, sizeof(dark))))
+        DwmSetWindowAttribute(m_hwnd, 19, &dark, sizeof(dark));
+
+
+    if (m_updater->State().mode == cyupdate::Mode::Managed) {
+        // Record the launch before loading plugins or initializing the graphics driver.
+        m_updateChecking = m_updater->Begin(cyupdate::Operation::Startup, m_hwnd, kMsgUpdate);
+        if (m_updateChecking) {
+            ShowWindow(m_hwnd, show);
+            UpdateWindow(m_hwnd);
+            return true;
+        }
+        m_updater->RequireRepair(L"Unable to start the CyInstaller worker");
+    }
+    if (!InitializeViewer()) return false;
+    StartUpdaterLifecycle();
+    return true;
+}
+
+bool Viewer::InitializeViewer() {
+    int show = m_startShow;
+    StartGpuWarmup();
     if (FAILED(D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, __uuidof(ID2D1Factory1), nullptr,
                                  reinterpret_cast<void**>(m_factory.GetAddressOf()))) ||
         FAILED(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory),
@@ -160,27 +201,6 @@ bool Viewer::Create(HINSTANCE inst, int show, const std::wstring& initialPath) {
         m_budget = size_t(std::clamp<uint64_t>(ms.ullTotalPhys / 5, 512ull << 20, 3ull << 30));
     }
 
-    WNDCLASSEXW wc{sizeof(wc)};
-    wc.style = CS_DBLCLKS | CS_HREDRAW | CS_VREDRAW;
-    wc.lpfnWndProc = WndProc;
-    wc.hInstance = inst;
-    wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
-    wc.hIcon = LoadIconW(inst, MAKEINTRESOURCEW(1));
-    wc.hIconSm = static_cast<HICON>(LoadImageW(inst, MAKEINTRESOURCEW(1), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON),
-                                               GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR));
-    wc.lpszClassName = kClassName;
-    RegisterClassExW(&wc);
-
-    UINT dpi = GetDpiForSystem();
-    m_hwnd = CreateWindowExW(WS_EX_ACCEPTFILES, kClassName, L"CyImgView", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT,
-                             CW_USEDEFAULT, MulDiv(1280, dpi, 96), MulDiv(820, dpi, 96), nullptr, nullptr, inst, this);
-    if (!m_hwnd) return false;
-    Trace(L"fenêtre créée");
-
-    BOOL dark = TRUE;
-    if (FAILED(DwmSetWindowAttribute(m_hwnd, 20, &dark, sizeof(dark))))
-        DwmSetWindowAttribute(m_hwnd, 19, &dark, sizeof(dark));
-
     m_scale = GetDpiForWindow(m_hwnd) / 96.0f;
     CreateTextFormats();
 
@@ -195,7 +215,8 @@ bool Viewer::Create(HINSTANCE inst, int show, const std::wstring& initialPath) {
     m_lastFrame = NowSeconds();
 
     // Le décodage démarre avant même que la fenêtre ne s'affiche.
-    if (!initialPath.empty()) OpenPath(initialPath);
+    m_initializing = false;
+    if (!m_initialPath.empty()) OpenPath(m_initialPath);
     Trace(L"OpenPath (listing du dossier)");
 
     ShowWindow(m_hwnd, show);
@@ -203,14 +224,6 @@ bool Viewer::Create(HINSTANCE inst, int show, const std::wstring& initialPath) {
     Trace(L"premier rendu (fenêtre affichée)");
     SetTimer(m_hwnd, TIMER_HUD, 200, nullptr);
 
-    // Mises à jour : nettoyage d'une installation précédente, puis recherche automatique
-    // (au plus une fois toutes les 20 h, quelques secondes après le démarrage pour ne rien ralentir)
-    CleanupUpdateLeftovers(m_exeDir);
-    if (!m_iniPath.empty() && m_autoUpdate) {
-        wchar_t last[32] = {};
-        GetPrivateProfileStringW(L"update", L"last", L"0", last, 32, m_iniPath.c_str());
-        if (std::time(nullptr) - _wtoi64(last) > 20 * 3600) SetTimer(m_hwnd, kTimerUpdate, 4000, nullptr);
-    }
     return true;
 }
 
@@ -782,27 +795,11 @@ void Viewer::DrawHud(float cw, float ch) {
         // Boutons, alignés à droite
         struct Def { Btn id; const wchar_t* glyph; const wchar_t* tip; };
         m_chanLabel = ChannelLabel(m_chanMask);  // texte du bouton Couches (doit survivre au tableau)
-        const Def defs[] = {
-            {Btn::Open, L"\uE8E5", T("viewer.btn.open")},
-            {Btn::New, L"\uE710", T("document.new")},
-            {Btn::SaveAs, L"\uE74E", T("viewer.btn.save_as")},
-            {Btn::OpenWith, L"\uE7AC", T("openwith.btn")},
-            {Btn::Edit, L"\uE70F", T("viewer.btn.edit")},
-            {Btn::None, nullptr, nullptr},
-            {Btn::ZoomOut, L"\uE71F", T("viewer.btn.zoom_out")},
-            {Btn::ZoomIn, L"\uE8A3", T("viewer.btn.zoom_in")},
-            {Btn::Fit, L"\uE9A6", T("viewer.btn.fit")},
-            {Btn::Actual, L"1:1", T("viewer.btn.actual")},
-            {Btn::Rotate, L"\uE7AD", T("viewer.btn.rotate")},
-            {m_cur ? Btn::Channel : Btn::None, m_chanLabel.c_str(), T("viewer.btn.channels")},
-            {Btn::None, nullptr, nullptr},
-            {Btn::Strip, L"\uECA5", T("viewer.btn.strip")},
-            {Btn::Info, L"\uE946", T("viewer.btn.info")},
-            {Btn::Help, L"\uE897", T("viewer.btn.help")},
-            {Btn::Slideshow, L"\uE786", T("viewer.btn.slideshow")},
-            {Btn::Settings, L"\uE713", T("viewer.btn.settings")},
-            {Btn::Full, m_fullscreen ? L"\uE73F" : L"\uE740", T("viewer.btn.fullscreen")},
-        };
+#define CYIMG_BAR_BUTTON(id, glyph, tip) {Btn::id == Btn::Channel && !m_cur ? Btn::None : Btn::id, Btn::id == Btn::Channel ? m_chanLabel.c_str() : Btn::id == Btn::Full ? (m_fullscreen ? L"\uE73F" : L"\uE740") : L##glyph, T(tip)},
+#define CYIMG_BAR_SEPARATOR {Btn::None,nullptr,nullptr},
+        const Def defs[] = {CYIMG_VIEWER_CONTROLS(CYIMG_BAR_BUTTON,CYIMG_BAR_SEPARATOR)};
+#undef CYIMG_BAR_BUTTON
+#undef CYIMG_BAR_SEPARATOR
         const float bs = 36 * s, gap = 2 * s, sep = 10 * s;
         float x = cw - 10 * s;
         for (int i = int(ARRAYSIZE(defs)) - 1; i >= 0; --i) {
@@ -818,7 +815,7 @@ void Viewer::DrawHud(float cw, float ch) {
         D2D1_RECT_F updRect{};
         std::wstring updLabel;
         if (m_updateAvailable) {
-            updLabel = Tf("viewer.update.badge", m_release.version.c_str());
+            updLabel = Tf("viewer.update.badge", m_updateVersion.c_str());
             updRect = D2D1::RectF(x - 8 * s - 178 * s, 12 * s, x - 8 * s, 12 * s + 28 * s);
             m_buttons.push_back({Btn::Update, updRect, nullptr, T("viewer.btn.update")});
             x = updRect.left;
@@ -1649,6 +1646,23 @@ LRESULT CALLBACK Viewer::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 }
 
 LRESULT Viewer::Handle(UINT msg, WPARAM wp, LPARAM lp) {
+    if (m_initializing && msg != kMsgUpdate) {
+        if (msg == WM_PAINT) {
+            PAINTSTRUCT paint{};
+            HDC dc = BeginPaint(m_hwnd, &paint);
+            RECT area; GetClientRect(m_hwnd, &area);
+            HBRUSH brush = CreateSolidBrush(RGB(17,18,20)); FillRect(dc, &area, brush); DeleteObject(brush);
+            SetBkMode(dc, TRANSPARENT); SetTextColor(dc, RGB(230,232,235));
+            auto oldFont = SelectObject(dc, GetStockObject(DEFAULT_GUI_FONT));
+            DrawTextW(dc, T("cyupdate.starting"), -1, &area, DT_CENTER|DT_VCENTER|DT_SINGLELINE);
+            SelectObject(dc, oldFont); EndPaint(m_hwnd, &paint);
+            return 0;
+        }
+        if (msg == WM_CLOSE) { StopUpdater(); DestroyWindow(m_hwnd); return 0; }
+        if (msg == WM_DESTROY) { StopUpdater(); PostQuitMessage(0); return 0; }
+        return DefWindowProcW(m_hwnd, msg, wp, lp);
+    }
+
     switch (msg) {
     case WM_PAINT: {
         PAINTSTRUCT ps;
@@ -1966,10 +1980,21 @@ LRESULT Viewer::Handle(UINT msg, WPARAM wp, LPARAM lp) {
         SetForegroundWindow(m_hwnd);
         return 0;
     }
-    case WM_CLOSE:
-        if (!EndEdit(true)) return 0;  // modifications non enregistrées : l'utilisateur a annulé
+    case WM_CLOSE: {
+        m_updateClosePending = m_updater && m_updater->WindowRunning();
+        m_updateResumePath.clear();
+        if (!EndEdit(true)) { m_updateClosePending = false; return 0; }
+        if (m_updateClosePending && !m_iniPath.empty()) {
+            if (m_updateResumePath.empty()) {
+                if (!m_projectPath.empty()) m_updateResumePath = m_projectPath;
+                else if (const FileEntry* current = Current()) m_updateResumePath = current->path;
+            }
+            WritePrivateProfileStringW(L"cyinstaller", L"resume_path", m_updateResumePath.c_str(), m_iniPath.c_str());
+        }
+        StopUpdater();
         DestroyWindow(m_hwnd);
         return 0;
+    }
     case WM_DESTROY:
         KillTimer(m_hwnd, TIMER_HUD);
         SaveSettings();

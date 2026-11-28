@@ -1,11 +1,9 @@
 # CyDoc build dependency
 
 - Repository: https://github.com/MrMybal/CyDoc
-- Commit: `6ddf9a582defb2f11fbb3f992afef6f98dcadc93`
-- Package version: `0.1.0` (the repository version has not changed).
-- Local archive: `cydoc-0.1.0-6ddf9a5.tgz`.
-- Distribution method documented by CyDoc: authenticated Git checkout, `npm ci`, `npm run build`, `npm pack --ignore-scripts`.
-- The archive contains CyDoc's MIT license; builds copy it to `Documentation/DocData/CyDoc-LICENSE.txt`.
-- The archive was built from the above unmodified checkout. Public API: `cydoc`, `cydoc/api-import`, CLI build/check and stock exported viewer.
+- Commit: `9837f815cdaa67e3206f68e15d04f4700f040dbf` on `main`.
+- Package: `cydoc-0.2.0-9837f81.tgz`, built with `npm pack` from the unmodified commit.
+- SHA-256: `51ed2a5df1290a50ac8ec21db454637ebdea8c2225cb90376d19431580431628`.
+- Builds copy the package MIT license to `Documentation/DocData/CyDoc-LICENSE.txt`.
 
-Only image and gallery modules are exported. The application does not alter generated reader files or expose its implementation source tree.
+The app exports the stock reader with the image and gallery modules.

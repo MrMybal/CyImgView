@@ -3,7 +3,7 @@ id: settings
 title: Paramètres et langues
 section: Préférences
 order: 115
-sourceRevision: 2
+sourceRevision: 3
 description: Choisissez la langue, le filtrage, le diaporama et le comportement des fenêtres.
 ---
 
@@ -45,3 +45,5 @@ Les valeurs reconnaissent `\n`, `\t` et `\\`. Gardez les spécificateurs printf
 dans le même ordre que la source et les listes de choix séparées par `|`.
 Une clé manquante utilise la langue choisie, puis l’anglais, puis le français,
 puis son identifiant. Ce repli s’applique aux libellés de l’interface.
+
+Les préférences de recherche automatique sont gérées par CyInstaller dans les copies installées. L’ancien réglage est importé une fois ; les copies de développement/portables proposent le guide d’installation. Voir les [mises à jour et la migration](updates.md).

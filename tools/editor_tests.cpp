@@ -274,8 +274,18 @@ struct EditorIntegrationTest {
         const auto area = v.ViewArea(); RECT client; GetClientRect(v.m_hwnd,&client);
         Check(area.top >= 52*v.m_scale && area.bottom <= client.bottom - 80*v.m_scale, "fit reserves toolbar and filmstrip");
         v.m_edit.active = true; v.m_edit.dirty = false;
+        wchar_t imported[32768]{};
+        if (GetEnvironmentVariableW(L"CYIMG_IMPORT_PROJECT", imported, 32768)) {
+            Check(v.OpenProject(imported), "Windows opens a project written by native Linux");
+            Check(v.m_edit.layers.size() > 1, "Linux project retains multiple layers on Windows");
+            bool object = false;
+            for (const auto& layer : v.m_edit.layers) object = object || layer.object;
+            Check(object, "Linux project retains editable objects on Windows");
+            Check(v.WriteProject(std::wstring(imported) + L".windows.cyimg", error), "Windows writes the imported Linux project for return validation");
+            v.m_edit.dirty = false;
+        }
         v.EndEdit(false); DestroyWindow(v.m_hwnd); v.m_hwnd = nullptr;
-        DeleteFileW(project.c_str());
+        if (!GetEnvironmentVariableW(L"CYIMG_KEEP_EDITOR_FIXTURE", nullptr, 0)) DeleteFileW(project.c_str());
     }
 };
 int main() {

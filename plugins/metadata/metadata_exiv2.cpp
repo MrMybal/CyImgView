@@ -5,25 +5,15 @@
 #include <mutex>
 #include <sstream>
 #include <stdexcept>
-#include <windows.h>
-#include "windows_io.h"
+#include "portable_io.h"
 #include "png_text.h"
 
 namespace {
 std::recursive_mutex operations;
 std::wstring Hex(const Exiv2::DataBuf&);
 Exiv2::DataBuf Unhex(const std::wstring&);
-std::string U(const std::wstring& s) {
-    if (s.empty()) return {};
-    int n=WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,s.data(),int(s.size()),nullptr,0,nullptr,nullptr);
-    if (!n) throw std::runtime_error("Invalid UTF-16");
-    std::string r(n,0); WideCharToMultiByte(CP_UTF8,0,s.data(),int(s.size()),r.data(),n,nullptr,nullptr); return r;
-}
-std::wstring W(const std::string& s) {
-    if (s.empty()) return {};
-    int n=MultiByteToWideChar(CP_UTF8,0,s.data(),int(s.size()),nullptr,0);
-    std::wstring r(n,0); MultiByteToWideChar(CP_UTF8,0,s.data(),int(s.size()),r.data(),n); return r;
-}
+std::string U(const std::wstring& s) { return cymetaio::utf8(s); }
+std::wstring W(const std::string& s) { try { return cymetaio::wide(s); } catch(...) { return {}; } }
 std::string Escape(const std::string& s) {
     if(s.empty())return "\\e";
     std::string r; for(char c:s) { if(c=='\\')r+="\\\\"; else if(c=='\n')r+="\\n"; else if(c=='\r')r+="\\r"; else r+=c; } return r;
@@ -123,7 +113,7 @@ template<class Data> bool Emit(const CyImgMetadataHost* h,void* ctx,Data& data,c
         if(h->cancelled(ctx))return false;
         auto raw=Serialize(tag.value());
         auto key=W(tag.key()),label=W(tag.tagLabel()),type=W(tag.typeName()),value=W(raw);
-        bool binary=raw.find('\0')!=std::string::npos||(!raw.empty()&&!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,raw.data(),int(raw.size()),nullptr,0));
+        bool binary=raw.find('\0')!=std::string::npos||(!raw.empty()&&!cymetaio::validUtf8(raw));
         if(binary) {
             Exiv2::DataBuf bytes(tag.value().size());tag.value().copy(bytes.data(),Exiv2::littleEndian);
             value=Hex(bytes);type=L"Hex:"+type;
@@ -138,7 +128,7 @@ template<class Data> bool Emit(const CyImgMetadataHost* h,void* ctx,Data& data,c
 int Read(const CyImgMetadataHost* h,void* ctx,const wchar_t* path) {
     std::lock_guard lock(operations);
     try {
-        auto image=Exiv2::ImageFactory::open(std::make_unique<MetadataWindowsIo>(path,false));
+        auto image=cymetaio::openImage(path,false);
         if(!image)return CYMETA_UNSUPPORTED;
         image->readMetadata();
         auto emitInfo=[&](const wchar_t* key,const wchar_t* label,const std::wstring& value) {
@@ -192,7 +182,7 @@ int NeverCancel(void*) {return 0;}
 int Write(const CyImgMetadataHost* h,void* ctx,const wchar_t* path,const CyImgMetadataEdit* input,size_t count) {
     std::lock_guard lock(operations);
     try {
-        auto image=Exiv2::ImageFactory::open(std::make_unique<MetadataWindowsIo>(path,true));if(!image)return CYMETA_UNSUPPORTED;
+        auto image=cymetaio::openImage(path,true);if(!image)return CYMETA_UNSUPPORTED;
         image->readMetadata();
         std::vector<CyImgMetadataEdit> edits(input,input+count);
         std::vector<CyImgMetadataEdit> pngEdits;
@@ -238,7 +228,12 @@ int Write(const CyImgMetadataHost* h,void* ctx,const wchar_t* path,const CyImgMe
 }
 const CyImgMetadataPlugin plugin{1,sizeof(plugin),L"exiv2",L"Exiv2 — EXIF / IPTC / XMP / GPS / ICC",L"0.28.9",Read,Write};
 } // namespace
-extern "C" __declspec(dllexport) const CyImgMetadataPlugin* CyImg_GetMetadataPlugin() {
+#ifdef _WIN32
+extern "C" __declspec(dllexport)
+#else
+extern "C" __attribute__((visibility("default")))
+#endif
+const CyImgMetadataPlugin* CyImg_GetMetadataPlugin() {
     struct Runtime {
         bool ready=Exiv2::XmpParser::initialize();
         ~Runtime(){if(ready)Exiv2::XmpParser::terminate();}

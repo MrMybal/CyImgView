@@ -5,14 +5,16 @@ description: Étendez la lecture et l’écriture avec une ABI C native versionn
 section: API
 parent: plugins
 order: 205
-sourceRevision: 1
+sourceRevision: 2
 ---
+
+Les fournisseurs natifs Linux sont des `.so` compilés pour Linux x64, avec la même entrée ; consultez les [plugins Linux](doc:linux#plugins). Utilisez `CYIMG_PLUGIN_EXPORT` dans `cyimg_export.h` pour un export portable.
 
 ## Contrat de la DLL de métadonnées {#metadata-api}
 
 Incluez `cyimg_metadata_plugin.h` et exportez `CyImg_GetMetadataPlugin`. Placez la DLL x64 dans `plugins`, près de l’application. Le descripteur fournit `CYIMG_METADATA_API_VERSION` et `struct_size`, un identifiant stable unique, un nom et une version lisibles, un rappel `read` obligatoire et un rappel `write` facultatif. Les ABI des décodeurs et de l’édition ne changent pas ; une DLL peut exporter plusieurs familles de points d’entrée.
 
-L’hôte copie les chaînes de chaque champ pendant le rappel. Elles sont en UTF-16 et doivent rester valides jusqu’à son retour. Ne conservez pas les pointeurs d’hôte ou de contexte, ne faites pas traverser l’ABI à des objets C++ et ne libérez pas la mémoire d’un autre module. Les appels à un fournisseur sont sérialisés par son moteur ; plusieurs instances de moteur peuvent travailler simultanément. Protégez l’état partagé des bibliothèques si nécessaire.
+L’hôte copie les chaînes de chaque champ pendant le rappel. Elles utilisent le `wchar_t` natif (UTF-16 sous Windows, UTF-32 sous Linux) et doivent rester valides jusqu’à son retour. Ne conservez pas les pointeurs d’hôte ou de contexte, ne faites pas traverser l’ABI à des objets C++ et ne libérez pas la mémoire d’un autre module. Les appels à un fournisseur sont sérialisés par son moteur ; plusieurs instances de moteur peuvent travailler simultanément. Protégez l’état partagé des bibliothèques si nécessaire.
 
 ## Lire les champs et déclarer les capacités {#read}
 

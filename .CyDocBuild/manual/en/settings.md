@@ -3,7 +3,7 @@ id: settings
 title: Settings and languages
 section: Preferences
 order: 115
-revision: 2
+revision: 3
 description: Choose your language, image filtering, slideshow and window behavior.
 ---
 
@@ -44,3 +44,5 @@ viewer.btn.help = Aide
 Values support `\n`, `\t` and `\\`. Preserve printf specifiers in the source
 order and keep choice lists separated by `|`. Missing keys fall back from the
 selected language to English, then French, then the identifier. This fallback applies to interface labels.
+
+Automatic update preferences are managed by CyInstaller in installed builds. The old preference is imported once; development/portable builds offer setup guidance instead. See [updates and migration](updates.md).

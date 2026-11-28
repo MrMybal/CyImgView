@@ -1,3 +1,9 @@
+/* Platform note: native Windows plugins are DLLs; Linux plugins are .so files.
+ * Compile separately for each OS/architecture. Export with CYIMG_PLUGIN_EXPORT
+ * from cyimg_export.h. ABI wchar_t strings are UTF-16 on Windows and UTF-32 on
+ * Linux. The descriptions of WIC/Direct2D/tools/actions below describe Windows;
+ * see the Linux guide for the native Linux host's supported callbacks.
+ */
 /*
  * CyImgView — API des plugins d'édition (version 1)
  *

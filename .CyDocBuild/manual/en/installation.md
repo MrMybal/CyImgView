@@ -3,30 +3,29 @@ id: installation
 title: Install CyImgView
 section: Guides
 order: 5
-revision: 3
+revision: 6
 description: Install the app, keep a portable copy and remove it when needed.
 parent: overview
 ---
 
+This installation guide describes Windows. See the [native Linux preview](doc:linux#installation) for Linux packages and differences.
 
 ## Installation {#installation}
 
-Download `CyImgView-<version>-Setup.exe` from
-[releases](https://github.com/MrMybal/CyImgView/releases/latest) and run it.
+Starting with 1.12.0, releases use CyInstaller. Download `CyImgView-<version>-win-x64-setup.exe` from the official [releases](https://github.com/MrMybal/CyImgView/releases) when available. This full installer works offline.
 
-- **No administrator rights**: installs in `%LOCALAPPDATA%\Programs\CyImgView`.
-- **Windows integration**: Start menu shortcut, optional desktop shortcut, “Open with” entries
-  for images, RAW photos and Unreal textures, and CyImgView listed in *Settings > Default apps*.
-- **Updates**: automatic through GitHub.
-- **Uninstall**: *Settings > Apps*, or `uninstall.exe` in the installation folder.
-- **Silent installation**: `CyImgView-<version>-Setup.exe /S`.
+- **Current user**: `%LOCALAPPDATA%\Programs\CyImgView-CyInstaller`, without administrator rights. A machine-wide installation is also offered and requires elevation.
+- **Windows integration**: Start menu shortcut, optional desktop shortcut, and “Open with” handlers for supported formats. Existing default applications are preserved.
+- **Updates and recovery**: [CyInstaller updates](updates.md), normal closure before replacement, startup confirmation and rollback.
+- **Uninstall**: Windows **Settings > Apps**, through CyInstaller. Configuration/data are retained unless you explicitly request their removal.
+- **Silent setup**: `CyImgView-<version>-win-x64-setup.exe --silent`. The former `/S` switch belongs to the old installer.
 
-Portable version: `CyImgView-<version>-win64.zip` contains the executable and `plugins` folder.
+Download `CyImgView-<version>-win-x64-portable.zip` and extract it completely into a folder of your choice. When moving the copy, keep `_cyinstall/`, `UserData/` and `Documentation/` with the executable. Press **Ctrl+U** to update this copy through its own engine. Its settings live in `UserData/config/`.
 
-Keep the entire `Documentation` directory beside the executable for offline help.
+**Already using 1.11.1 or earlier?** Follow the [first migration procedure](updates.md#migration) before installing. Older public releases retain their original filenames and installer; this guide describes the new distribution.
 
 ## Recognize CyImg projects {#documents}
 
 Editable `.cyimg` projects use a document icon with a folded corner, stacked image layers and a CYIMG label. The round CyImgView logo identifies the application itself.
 
-The installer registers this native format. If another application is already your default, select CyImgView for `.cyimg` in **Settings > Apps > Default apps** when you want to change it. Windows keeps your explicit default-app choice. Portable copies do not register themselves automatically.
+The setup registers a separate managed project handler. If another application is your default, use **Open with** or Windows **Default apps** to select CyImgView for `.cyimg`. Portable copies do not register themselves. The old installer’s separate handler is left intact during the first migration.

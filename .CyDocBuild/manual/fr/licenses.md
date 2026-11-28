@@ -4,7 +4,7 @@ title: Licences et crédits
 description: Consultez la licence de l’application et les crédits des composants fournis.
 section: À propos
 order: 240
-sourceRevision: 2
+sourceRevision: 3
 ---
 
 
@@ -30,4 +30,4 @@ Les sources de ces bibliothèques, avec leurs licences, sont dans `third_party/`
 
 ## CyDoc {#cydoc}
 
-Le lecteur local utilise CyDoc 0.1.0 sous licence MIT. Sa licence est fournie dans `CyDoc-LICENSE.txt`, dans `Documentation/DocData`. Seuls les lecteurs image et galerie sont inclus ; Three.js n’est pas distribué.
+Le lecteur local utilise CyDoc 0.2.0 sous licence MIT. Sa licence est fournie dans `CyDoc-LICENSE.txt`, dans `Documentation/DocData`. Seuls les lecteurs image et galerie sont inclus ; Three.js n’est pas distribué.

@@ -5,14 +5,16 @@ description: Extend metadata reading and writing with a versioned native C ABI i
 section: API
 parent: plugins
 order: 205
-revision: 1
+revision: 2
 ---
+
+Native Linux providers are `.so` files compiled for Linux x64, with the same entry point; see [Linux plugin support](doc:linux#plugins). Use `CYIMG_PLUGIN_EXPORT` from `cyimg_export.h` for portable exports.
 
 ## Metadata DLL contract {#metadata-api}
 
 Include `cyimg_metadata_plugin.h` and export `CyImg_GetMetadataPlugin`. Place the x64 DLL in `plugins` beside the application. The descriptor uses `CYIMG_METADATA_API_VERSION` and `struct_size`, a unique stable provider ID, a human-readable name/version, a required `read` callback and an optional `write` callback. Image-decoder and editing ABIs are unchanged; one DLL may export more than one family’s entry point.
 
-The host copies all field strings during the callback. Strings are UTF-16 and must remain valid until the callback returns. Do not retain the host or context pointers, pass C++ objects across the ABI, or free memory allocated by another module. Calls to a provider are serialized by its engine; different engine instances may execute concurrently. Providers must protect shared library state if necessary.
+The host copies all field strings during the callback. Strings use native `wchar_t` (UTF-16 on Windows, UTF-32 on Linux) and must remain valid until the callback returns. Do not retain the host or context pointers, pass C++ objects across the ABI, or free memory allocated by another module. Calls to a provider are serialized by its engine; different engine instances may execute concurrently. Providers must protect shared library state if necessary.
 
 ## Read fields and declare capabilities {#read}
 

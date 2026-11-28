@@ -1,0 +1,5 @@
+FROM docker.io/library/ubuntu:22.04
+COPY tools/linux/install_build_dependencies.sh /tmp/cyimgview-build-dependencies.sh
+RUN bash /tmp/cyimgview-build-dependencies.sh && python3 -m pip install --no-cache-dir cmake==3.31.6 && rm -rf /var/lib/apt/lists/*
+WORKDIR /work
+

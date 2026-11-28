@@ -10,6 +10,7 @@
 // Aucune dépendance au Viewer : ce fichier peut servir à d'autres modes ou à des plugins.
 
 #include "common.h"
+#include "develop_schema.h"
 
 #include <d2d1_1.h>
 
@@ -18,27 +19,6 @@
 
 namespace dev {
 
-enum Param : int {
-    kTemp, kTint, kExposure, kContrast, kHighlights, kShadows, kWhites, kBlacks,
-    kTexture, kClarity, kDehaze, kVibrance, kSaturation,
-    kPcHighlights, kPcLights, kPcDarks, kPcShadows,
-    kHslHue0, kHslSat0 = kHslHue0 + 8, kHslLum0 = kHslSat0 + 8,
-    kCgShadowHue = kHslLum0 + 8, kCgShadowSat, kCgMidHue, kCgMidSat, kCgHighHue, kCgHighSat, kCgBlend, kCgBalance,
-    kSharpAmount, kSharpRadius, kSharpDetail, kSharpMasking, kNrLuma, kNrColor,
-    kVigAmount, kVigMidpoint, kVigRoundness, kVigFeather, kGrainAmount, kGrainSize, kGrainRoughness,
-    kAngle,
-    kParamCount
-};
-
-enum Fmt { kFmtInt, kFmtSigned, kFmtEv, kFmtDeg, kFmtPx, kFmtAngle };
-
-struct ParamDef {
-    const char* ini;    // nom dans develop_last.ini
-    const char* label;  // clé de traduction (nullptr : libellé fourni par le panneau)
-    float min, max, def;
-    int fmt;
-    float step;         // molette, flèches
-};
 const ParamDef& Def(int id);
 
 // Proportions du recadrage : 0 libre, 1 original, puis des rapports fixes

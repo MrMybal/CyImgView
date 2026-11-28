@@ -2,6 +2,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createDocumentation, hasAnchor } from 'cydoc';
 export const helpRoutes = {
+  linux: ['linux', 'installation', 'editing', 'plugins', 'help'],
   overview: ['start'], quickstart: ['open'], viewer: ['navigation', 'channels', 'animation', 'information'],
   'new-document': ['templates'], edit: ['tools', 'objects', 'paint', 'navigation', 'gradient'],
   layers: ['layers', 'masks', 'blending'], effects: ['gallery', 'apply', 'extensions'],

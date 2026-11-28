@@ -1,0 +1,4 @@
+Source: https://github.com/MrMybal/CyInstaller/blob/a74e1b751e895cb60b6755e21f2bd387b040e91e/client/cyinstall_client.hpp
+Version: 0.1.0, protocol 1. Header unmodified.
+SHA-256: 83c15050fa6fd6accd21a9af33797f4b9d92514e44bacf44544899bf462fa3c5
+License: MIT (LICENSE).

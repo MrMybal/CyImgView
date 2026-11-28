@@ -6,6 +6,7 @@
 #include <windows.h>
 
 #include <cstdint>
+#include "presentation.h"
 
 namespace ui {
 
@@ -17,11 +18,11 @@ constexpr UINT kMsgOpenPath = WM_APP + 5;    // fichier transmis par une autre i
 constexpr UINT kMsgPlugJob = WM_APP + 6;    // calcul d'un plugin d'édition terminé (editplug::DispatchJobs)
 constexpr ULONG_PTR kCopyDataOpen = 0x43594956;  // 'CYIV' : WM_COPYDATA « ouvre ce fichier »
 
-constexpr uint32_t kBg = 0x111214;
-constexpr uint32_t kAccent = 0x4AA8FF;
-constexpr uint32_t kWhite = 0xFFFFFF;
-constexpr uint32_t kGrey = 0xA8ADB5;
-constexpr uint32_t kPanel = 0x1C1D21;
+constexpr uint32_t kBg = cyimg::presentation::background;
+constexpr uint32_t kAccent = cyimg::presentation::accent;
+constexpr uint32_t kWhite = cyimg::presentation::white;
+constexpr uint32_t kGrey = cyimg::presentation::grey;
+constexpr uint32_t kPanel = cyimg::presentation::panel;
 
 inline D2D1_COLOR_F Rgb(uint32_t rgb, float a = 1.0f) {
     return D2D1::ColorF(((rgb >> 16) & 0xFF) / 255.0f, ((rgb >> 8) & 0xFF) / 255.0f, (rgb & 0xFF) / 255.0f, a);

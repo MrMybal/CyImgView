@@ -5,7 +5,7 @@ description: Search EXIF, GPS, IPTC and XMP fields, edit typed values and save s
 section: Guides / Viewing
 parent: viewer
 order: 24
-revision: 1
+revision: 2
 ---
 
 ## Open the metadata workspace {#metadata}
@@ -56,7 +56,7 @@ For PNG text, `/text` edits or deletes a keyword occurrence. `/language` and `/t
 Saving first copies the source to a private working file. The provider validates and writes the batch; the bundled provider reopens it to verify the requested values. The app checks that the source has not changed since reading, then atomically replaces it and retains **`filename.ext.metadata-backup`**. Later saves use numbered backup names. To recover a saved original, preserve the modified file separately and restore the backup under the original name. The image editor’s Undo history does not undo disk metadata writes.
 
 ```diagram
-{"type":"flow","title":"Metadata save transaction","nodes":[{"id":"source","label":"Source + pending edits","x":0,"y":20,"width":210},{"id":"copy","label":"Private copy + validation","x":240,"y":20,"width":230},{"id":"commit","label":"Atomic save + original backup","x":500,"y":20,"width":265}],"edges":[{"from":"source","to":"copy"},{"from":"copy","to":"commit"}]}
+{"type":"flow","title":"Metadata save transaction","nodes":[{"id":"source","label":"Source + pending edits","x":0,"y":20,"width":210},{"id":"copy","label":"Private copy + validation","x":240,"y":20,"width":230},{"id":"commit","label":"Atomic save + original backup","x":500,"y":20,"width":265}],"edges":[{"from":"source","to":"copy"},{"from":"copy","to":"commit"}],"description":"The application validates the edited copy before replacing the file and retaining the original as a backup."}
 ```
 
 Save a copy keeps the source byte-for-byte unchanged and retains the edits in the source workspace; closing and discarding those pending edits does not remove the saved copy. Metadata saving preserves encoded image data and does not convert formats. Filesystem information and pixel-storage fields such as dimensions, offsets and compression remain read-only. A format or proprietary tag may also be read-only; the editor displays the provider’s actual capability instead of pretending it can write it.

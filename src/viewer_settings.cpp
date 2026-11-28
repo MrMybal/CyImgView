@@ -18,6 +18,12 @@ enum SettingId { kSingleWindow = 1, kStrip, kAutoUpdate, kCheckNow, kSlideShuffl
 }  // namespace
 
 std::wstring SettingsIniPath() {
+    const auto installation = cyupdate::Inspect(cyupdate::ModuleDirectory());
+    if (!installation.config.empty()) {
+        std::error_code error;
+        std::filesystem::create_directories(installation.config, error);
+        return (installation.config / L"settings.ini").wstring();
+    }
     PWSTR appData = nullptr;
     std::wstring path;
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_RoamingAppData, 0, nullptr, &appData))) {
@@ -35,13 +41,34 @@ bool ForwardToRunningInstance(const std::wstring& relPath) {
     const std::wstring path = (n && n < ARRAYSIZE(full)) ? std::wstring(full) : relPath;
     // Le mutex sert à détecter un lancement simultané (plusieurs fichiers ouverts d'un coup depuis
     // l'Explorateur) : on attend alors que la première fenêtre existe.
-    HANDLE mutex = CreateMutexW(nullptr, FALSE, L"Local\\CyImgView.SingleWindow");
+    auto executable = cyupdate::ModuleDirectory() / L"CyImgView.exe";
+    std::wstring identity = executable.wstring();
+    CharLowerBuffW(identity.data(), DWORD(identity.size()));
+    std::wstring mutexName = L"Local\\CyImgView.SingleWindow." + std::to_wstring(std::hash<std::wstring>{}(identity));
+    HANDLE mutex = CreateMutexW(nullptr, FALSE, mutexName.c_str());
     const bool other = GetLastError() == ERROR_ALREADY_EXISTS;
     (void)mutex;  // gardé ouvert jusqu'à la fin du processus
-    HWND target = FindWindowW(L"CyImgViewWindow", nullptr);
+    auto findInstance = [&]() {
+        struct Context { std::wstring executable; HWND window = nullptr; } context{executable.wstring()};
+        EnumWindows([](HWND window, LPARAM parameter) -> BOOL {
+            auto& state = *reinterpret_cast<Context*>(parameter);
+            wchar_t name[64] = {};
+            if (!GetClassNameW(window, name, ARRAYSIZE(name)) || wcscmp(name, L"CyImgViewWindow")) return TRUE;
+            DWORD pid = 0; GetWindowThreadProcessId(window, &pid);
+            HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+            if (!process) return TRUE;
+            wchar_t path[32768]; DWORD length = ARRAYSIZE(path);
+            bool same = QueryFullProcessImageNameW(process, 0, path, &length) && _wcsicmp(path, state.executable.c_str()) == 0;
+            CloseHandle(process);
+            if (same) state.window = window;
+            return !same;
+        }, reinterpret_cast<LPARAM>(&context));
+        return context.window;
+    };
+    HWND target = findInstance();
     for (int i = 0; !target && other && i < 40; ++i) {
         Sleep(100);
-        target = FindWindowW(L"CyImgViewWindow", nullptr);
+        target = findInstance();
     }
     if (!target) return false;
     COPYDATASTRUCT cds{};
@@ -72,8 +99,7 @@ void Viewer::OnSettingClicked(int id) {
         if (m_fit) ApplyFit(false);
         break;
     case kAutoUpdate:
-        m_autoUpdate = !m_autoUpdate;
-        SaveSetting(L"update", L"auto", m_autoUpdate);
+        SetAutomaticUpdates(!m_autoUpdate);
         break;
     case kSlideShuffle:
         m_slideShuffle = !m_slideShuffle;
@@ -239,7 +265,7 @@ void Viewer::DrawSettings(float cw, float ch) {
     D2D1_RECT_F btn = D2D1::RectF(p.left + pad, y + 8 * s, p.left + pad + 260 * s, y + 42 * s);
     bool hov = m_mouseInside && Contains(btn, m_mouse);
     FillRound(btn, 6 * s, kWhite, hov ? 0.16f : 0.09f);
-    IconLabel(btn, L"", m_updateAvailable ? Tf("settings.update.install", m_release.version.c_str()) : std::wstring(T("settings.update.check")),
+    IconLabel(btn, L"", m_updateAvailable ? Tf("settings.update.install", m_updateVersion.c_str()) : std::wstring(T("settings.update.check")),
               kWhite, 1);
     m_settingRows.push_back({kCheckNow, btn});
     Text(L"CyImgView " CYIMG_VERSION_WSTR L"   ·   " + Tf("settings.ini_path", L"%APPDATA%\\CyImgView\\settings.ini"), m_tfSmall.Get(),

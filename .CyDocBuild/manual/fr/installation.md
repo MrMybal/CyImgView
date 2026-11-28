@@ -3,34 +3,29 @@ id: installation
 title: Installer CyImgView
 section: Guides
 order: 5
-sourceRevision: 3
+sourceRevision: 6
 description: Installez l’application, gardez une copie portable ou désinstallez-la.
 parent: overview
 ---
 
+Ce guide d’installation décrit Windows. Consultez la [préversion native Linux](doc:linux#installation) pour ses paquets et différences.
 
 ## Installation {#installation}
 
-Téléchargez `CyImgView-<version>-Setup.exe` depuis les
-[releases](https://github.com/MrMybal/CyImgView/releases/latest) et lancez-le.
+À partir de la version 1.12.0, les distributions utilisent CyInstaller. Téléchargez `CyImgView-<version>-win-x64-setup.exe` dans les [releases](https://github.com/MrMybal/CyImgView/releases) officielles dès sa disponibilité. Ce setup complet fonctionne hors ligne.
 
-- **Sans droits administrateur** : installation dans `%LOCALAPPDATA%\Programs\CyImgView`.
-- **Intégration Windows** :
-  - raccourci dans le Menu Démarrer, et sur le Bureau en option ;
-  - entrée « Ouvrir avec » pour les images, photos RAW et textures Unreal ;
-  - CyImgView proposé dans *Paramètres > Applications par défaut*.
-- **Mises à jour** : automatiques depuis GitHub.
-- **Désinstallation** : *Paramètres > Applications*, ou `uninstall.exe` dans le dossier d'installation.
-- **Installation silencieuse** : `CyImgView-<version>-Setup.exe /S`.
+- **Utilisateur actuel** : `%LOCALAPPDATA%\Programs\CyImgView-CyInstaller`, sans droits administrateur. Une installation pour tous les utilisateurs est également proposée, avec élévation des droits.
+- **Intégration Windows** : raccourci du Menu Démarrer, Bureau facultatif et gestionnaires « Ouvrir avec » pour les formats pris en charge. Les applications par défaut existantes sont préservées.
+- **Mises à jour et récupération** : [mises à jour CyInstaller](updates.md), fermeture normale avant remplacement, confirmation du démarrage et retour arrière.
+- **Désinstallation** : **Paramètres > Applications** de Windows, via CyInstaller. Configuration et données sont conservées sauf demande explicite de suppression.
+- **Setup silencieux** : `CyImgView-<version>-win-x64-setup.exe --silent`. L’ancien `/S` appartient à l’ancien installeur.
 
-Version portable : l'archive `CyImgView-<version>-win64.zip` contient l'exe et le dossier
-`plugins`.
+Téléchargez l’archive `CyImgView-<version>-win-x64-portable.zip` et extrayez-la entièrement dans un dossier de votre choix. Gardez `_cyinstall/`, `UserData/` et `Documentation/` avec l’exécutable lorsque vous déplacez la copie. Lancez **Ctrl+U** pour mettre à jour cette copie avec son moteur local. Vos réglages sont dans `UserData/config/`.
 
-
-Gardez le dossier `Documentation` complet à côté de l’exécutable pour l’aide hors ligne.
+**Vous utilisez déjà la version 1.11.1 ou antérieure ?** Suivez la [procédure du premier passage](updates.md#migration) avant installation. Les anciennes releases publiques gardent leurs noms et leur installeur d’origine ; ce guide décrit la nouvelle distribution.
 
 ## Reconnaître les projets CyImg {#documents}
 
-Les projets modifiables `.cyimg` utilisent une icône de document avec un coin replié, des calques et la mention CYIMG. Le logo rond de CyImgView identifie l’application elle-même.
+Les projets modifiables `.cyimg` utilisent une icône de document avec un coin replié, des calques et la mention CYIMG. Le logo rond de CyImgView identifie l’application.
 
-L’installeur enregistre ce format natif. Si une autre application est déjà définie par défaut, choisissez CyImgView pour `.cyimg` dans **Paramètres > Applications > Applications par défaut** lorsque vous souhaitez la remplacer. Windows conserve votre choix explicite d’application. Les copies portables ne s’enregistrent pas automatiquement.
+Le setup enregistre un gestionnaire de projets géré distinct. Si une autre application est définie par défaut, choisissez CyImgView pour `.cyimg` avec **Ouvrir avec** ou les **Applications par défaut** de Windows. Les copies portables ne s’enregistrent pas. Le gestionnaire de l’ancien installeur reste intact pendant le premier passage.

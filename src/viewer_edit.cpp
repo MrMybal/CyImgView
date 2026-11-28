@@ -23,8 +23,7 @@ using namespace ui;
 
 namespace {
 
-const uint32_t kPalette[16] = {0x000000, 0x7F7F7F, 0xC3C3C3, 0xFFFFFF, 0x880015, 0xE53935, 0xFF7F27, 0xFFC90E,
-                               0x22B14C, 0x00A2E8, 0x3F48CC, 0xA349A4, 0xB97A57, 0xFFAEC9, 0x99D9EA, 0x7092BE};
+constexpr auto& kPalette = cyimg::presentation::palette;
 
 struct ResizeOption {
     bool percent;  // libellé « 25 % » ou « Grand côté 800 px », traduit à l'affichage
@@ -35,16 +34,8 @@ const ResizeOption kResize[] = {
     {false, 800},  {false, 1280},  {false, 1920},  {false, 2560},  {false, 3840},
 };
 
-struct ToolDef {
-    int tool;         // Viewer::Tool (privé : on passe par int)
-    const char* tip;  // clé de traduction (la langue peut changer en cours d'exécution)
-};
-const ToolDef kTools[] = {
-    {12, "edit.tool.move"},  {11, "edit.tool.select"}, {10, "edit.tool.crop"},     {9, "edit.tool.picker"},
-    {1, "edit.tool.brush"},  {2, "edit.tool.eraser"},  {8, "edit.tool.fill"},      {13, "edit.tool.gradient"},
-    {7, "edit.tool.text"},   {3, "edit.tool.line"},    {4, "edit.tool.arrow"},     {5, "edit.tool.rect"},
-    {6, "edit.tool.ellipse"}, {0, "edit.tool.hand"},
-};
+using ToolDef = cyimg::presentation::Tool;
+constexpr auto& kTools = cyimg::presentation::tools;
 
 D2D1_RECT_F Norm(D2D1_POINT_2F a, D2D1_POINT_2F b) {
     return D2D1::RectF(std::min(a.x, b.x), std::min(a.y, b.y), std::max(a.x, b.x), std::max(a.y, b.y));
@@ -214,6 +205,7 @@ void Viewer::SaveAs() {
         return;
     }
     if (req.format == projectIndex) m_projectPath = req.path;
+    if (m_updateClosePending) m_updateResumePath = req.path;
     ShowToast(Tf("edit.save.done", FileNameOf(req.path).c_str()));
     if (m_edit.active) m_edit.dirty = false;
     ForgetFile(req.path);

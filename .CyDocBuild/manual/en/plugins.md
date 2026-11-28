@@ -4,7 +4,7 @@ title: Install and write extensions
 description: Install local extensions for image formats, tools, effects and actions.
 section: Extensions
 order: 170
-revision: 3
+revision: 4
 ---
 
 
@@ -30,7 +30,7 @@ Plugins are DLLs in the app’s `plugins` directory. Decoder plugins open additi
 The existing C API can host future image-enhancement tools. No AI model, cloud endpoint or automatic plugin marketplace is bundled. The API reference describes public signatures and short examples. It does not publish implementation files.
 
 ```diagram
-{"type": "flow", "title": "Local extension points", "nodes": [{"id": "0", "label": "CyImgView", "x": 0, "y": 20, "width": 215}, {"id": "1", "label": "DLL / HLSL extensions", "x": 245, "y": 20, "width": 215}, {"id": "2", "label": "Images, tools, effects", "x": 490, "y": 20, "width": 215}], "edges": [{"from": "0", "to": "1"}, {"from": "1", "to": "2"}]}
+{"type":"flow","title":"Local extension points","nodes":[{"id":"0","label":"CyImgView","x":0,"y":20,"width":215},{"id":"1","label":"DLL / HLSL extensions","x":245,"y":20,"width":215},{"id":"2","label":"Images, tools, effects","x":490,"y":20,"width":215}],"edges":[{"from":"0","to":"1"},{"from":"1","to":"2"}],"description":"Extensions add image decoders, editor tools and effects through the supported plugin interfaces."}
 ```
 
 ## Open with actions {#actions}

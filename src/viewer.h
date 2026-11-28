@@ -55,7 +55,7 @@ public:
     Viewer() = default;
     ~Viewer();
 
-    bool Create(HINSTANCE inst, int show, const std::wstring& initialPath);
+    bool Create(HINSTANCE inst, int show, const std::wstring& initialPath, const std::wstring& updatedFrom = L"");
     int Run();
 
 private:
@@ -289,20 +289,19 @@ private:
     void LoadSettings();
     void SaveSettings();
 
-    // Mises à jour GitHub (viewer_update.cpp)
+    // Adaptateur CyInstaller unique (viewer_update.cpp).
 public:
-    struct UpdateResult {
-        UpdateStatus status;
-        ReleaseInfo release;
-        std::wstring error;
-        bool manual;
-    };
+    using UpdateResult = cyupdate::Result;
 
 private:
     void StartUpdateCheck(bool manual);
+    void StartUpdaterLifecycle();
+    bool InitializeViewer();
+    void StopUpdater();
+    void ShowUpdaterSetup();
+    void SetAutomaticUpdates(bool enabled);
     void OnUpdateResult(UpdateResult* r);
     void ShowUpdateDialog();
-    void InstallUpdateNow();
 
     // Presse-papier, menu contextuel, canaux, animation (viewer_extra.cpp)
     void CopyToClipboard();
@@ -586,7 +585,13 @@ private:
     bool m_gpuSwitchPending = false;
     float m_editRefLong = 0;
 
-    ReleaseInfo m_release;
+    std::unique_ptr<cyupdate::Client> m_updater;
+    std::wstring m_updateVersion, m_updatedFrom, m_updateResumePath;
+    std::wstring m_initialPath;
+    int m_startShow = SW_SHOWNORMAL;
+    bool m_initializing = false;
+    bool m_updateInitialized = false, m_updateStartupChecked = false;
+    bool m_pendingManualUpdate = false, m_updateClosePending = false;
     bool m_updateAvailable = false, m_updateChecking = false;
 
     // Paramètres (panneau, enregistrés dans settings.ini)
