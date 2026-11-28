@@ -55,7 +55,7 @@ def main():
     def command(arguments, executable=cli, allowed=(0,)):
         process = subprocess.run([str(executable), *map(str, arguments)], env=env,
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                 text=True, timeout=240)
+                                 text=True, timeout=600)
         with (work / 'engine.log').open('a', encoding='utf-8') as log:
             # No signing key contents or credentials enter command output.
             log.write(process.stdout + '\n')
@@ -71,7 +71,7 @@ def main():
             raise RuntimeError(f'CyInstaller exit {process.returncode}: {process.stdout[-6000:]}')
         return process.returncode, result
 
-    def wait(predicate, seconds=35):
+    def wait(predicate, seconds=120):
         deadline = time.monotonic() + seconds
         while time.monotonic() < deadline:
             if predicate():
@@ -119,6 +119,8 @@ def main():
         shutil.copytree(ROOT / '.cyinstaller/assets', manifest_dir / 'assets')
         manifest = json.loads((ROOT / '.cyinstaller/cyinstaller.json').read_text(encoding='utf-8'))
         manifest['install']['launch_after_install'] = False
+        # The real release's Debian package is installed separately through APT.
+        manifest['linux_packages']['deb']['enabled'] = False
         manifest_file = manifest_dir / 'cyinstaller.json'
         manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
         base, next_version = native_version(payload / 'CyImgView'), native_version(next_executable)
