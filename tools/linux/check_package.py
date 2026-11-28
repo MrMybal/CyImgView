@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the Linux payload and signed release, on Linux or the Windows signing host."""
+"""Verify the Linux payload and GitHub-mode release."""
 from pathlib import Path, PurePosixPath
 import argparse
 import hashlib
@@ -52,7 +52,7 @@ def main():
         release = ROOT / args.release_dir
         update = json.loads((release / 'update.json').read_bytes())
         assert update['app_id'] == 'mrmybal.cyimgview' and update['version'] == version
-        subprocess.run(['node', str(ROOT / 'tools/verify_cyinstaller_signature.mjs'), str(release)], check=True)
+        assert not (release / 'update.json.sig').exists()
         sums = {}
         for line in (release / 'SHA256SUMS.txt').read_text().splitlines():
             digest, name = line.split(maxsplit=1)
