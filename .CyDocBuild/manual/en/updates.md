@@ -4,7 +4,7 @@ title: Keep CyImgView up to date
 description: Check for a new release and install it from the application.
 section: Guides
 order: 220
-revision: 5
+revision: 6
 parent: settings
 ---
 
@@ -24,8 +24,10 @@ The old updater cannot consume CyInstaller releases. This first transition is **
 
 1. Save all work and close the old application. Back up `%APPDATA%\CyImgView` outside both program folders; keep a separate copy of important projects.
 2. Download `CyImgView-1.12.0-win-x64-setup.exe` from the official release **when published**. Do not use an old in-app update prompt for this transition.
-3. Install into a **new, empty folder**. The default is `%LOCALAPPDATA%\Programs\CyImgView-CyInstaller`, distinct from the old `%LOCALAPPDATA%\Programs\CyImgView`. Existing configuration is reused.
+3. Install into an **empty folder**. The default is `%LOCALAPPDATA%\Programs\CyImgView`. If the legacy application occupies it, uninstall the legacy app while keeping its data before running setup, or choose another empty folder. Existing settings are reused.
 4. Launch the new shortcut, check your settings, open a project and test **Ctrl+U**. Only after verification, remove the old installation if desired. Its uninstaller must **keep settings**: both versions share the configuration folder.
+
+Existing managed installations keep their current location when updated. To relocate one, back up your data, uninstall through CyInstaller while keeping configuration, then reinstall in your chosen folder with the same scope.
 
 Do not copy `_cyinstall` from another computer or create it manually. An occupied unmanaged destination is refused. Managed portable copies update using the engine alongside the app. For a legacy portable copy, extract the new official archive into a separate directory. A damaged managed installation directs you to setup/repair guidance instead of falling back to the old downloader.
 

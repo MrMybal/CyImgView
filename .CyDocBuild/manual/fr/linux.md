@@ -5,7 +5,7 @@ description: Installer et utiliser le bureau Linux natif, avec ses différences 
 section: Guides
 parent: overview
 order: 6
-sourceRevision: 3
+sourceRevision: 4
 ---
 
 ## Bureau natif {#linux}
@@ -20,6 +20,8 @@ L’espace natif reprend la barre compacte Windows, les onglets, la colonne d’
 
 ## Installer ou garder une copie portable {#installation}
 
+Vous pouvez choisir un autre dossier d’installation si vous avez les droits nécessaires.
+
 Lorsque la version Linux sera publiée, téléchargez `CyImgView-<version>-linux-x64-setup.run` depuis la [page officielle des versions](https://github.com/MrMybal/CyImgView/releases). Cet installeur complet fonctionne hors ligne. Rendez-le exécutable, puis lancez-le :
 
 ```sh
@@ -27,7 +29,7 @@ chmod +x CyImgView-<version>-linux-x64-setup.run
 ./CyImgView-<version>-linux-x64-setup.run
 ```
 
-L’emplacement par défaut pour l’utilisateur courant est `~/.local/opt/CyImgView-CyInstaller`. La configuration se trouve dans `~/.config/CyImgView`, les données dans `~/.local/share/CyImgView/data`. CyInstaller enregistre les lanceurs de l’application et des projets tout en conservant les applications par défaut existantes. **Paramètres > Rechercher maintenant**, ou **Ctrl+U**, ouvre les mises à jour et la maintenance. Une copie portable gérée utilise son propre moteur et conserve ses réglages dans `UserData/config/`. Installez le paquet Debian local vérifié avec `apt install ./CyImgView-1.12.0-linux-x64.deb`. Le setup accepte aussi `--silent`.
+L’emplacement par défaut pour l’utilisateur courant est `~/.local/opt/CyImgView`. La configuration se trouve dans `~/.config/CyImgView`, les données dans `~/.local/share/CyImgView/data`. CyInstaller enregistre les lanceurs de l’application et des projets tout en conservant les applications par défaut existantes. **Paramètres > Rechercher maintenant**, ou **Ctrl+U**, ouvre les mises à jour et la maintenance. Une copie portable gérée utilise son propre moteur et conserve ses réglages dans `UserData/config/`. Installez le paquet Debian local vérifié avec `apt install ./CyImgView-1.12.0-linux-x64.deb`. Le setup accepte aussi `--silent`.
 
 Le portable `CyImgView-<version>-linux-x64.zip` contient Qt, les plugins d’image, les licences et le manuel hors ligne. Extrayez l’archive entière, conservez les permissions d’exécution, puis lancez `./CyImgView`. Gardez ensemble ses dossiers `lib`, `qtplugins`, `plugins`, `translations`, `resources` et `Documentation`. N’utilisez pas l’application en root pour la retouche courante.
 

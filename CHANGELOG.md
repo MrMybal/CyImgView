@@ -14,7 +14,7 @@ Earlier detailed notes remain in `docs/releases/`.
 - Autonomous Linux payload and CyInstaller .run packaging, with native app/update/rollback acceptance tests.
 - Installation and updates through CyInstaller in GitHub mode: engine-owned release discovery, verified downloads, process handoff, startup confirmation and rollback.
 - One adapter serves automatic checks, Ctrl+U, Settings and the available-update badge. Opening the update window leaves the image editor running; normal close still asks to save unsaved work.
-- The first managed installation uses a separate `CyImgView-CyInstaller` program directory. Existing roaming settings and user image projects are preserved. Managed portable copies use their own engine and keep settings under UserData/config.
+- The first managed installation uses the `CyImgView` program directory by default, with a custom location available. Existing roaming settings and user image projects are preserved. Managed portable copies use their own engine and keep settings under UserData/config.
 - Complete offline manual and Windows integration remain part of the payload. Custom HLSL effects are preserved as mutable application files.
 
 ### Changed
@@ -27,7 +27,7 @@ Earlier detailed notes remain in `docs/releases/`.
 - Paquet Linux autonome et setup CyInstaller .run, avec tests natifs d’installation, mise à jour et retour arrière.
 - Installation et mises à jour signées avec CyInstaller : recherche des versions, téléchargements vérifiés, relais de processus, confirmation du démarrage et retour arrière gérés par le moteur.
 - Un adaptateur unique dessert les recherches automatiques, Ctrl+U, les Paramètres et la pastille de mise à jour. L’ouverture de sa fenêtre laisse l’éditeur utilisable ; la fermeture normale demande toujours d’enregistrer le travail non sauvegardé.
-- La première installation gérée utilise le dossier distinct `CyImgView-CyInstaller`. Les réglages existants et projets personnels sont conservés. Les copies portables passent par le setup pour activer les mises à jour gérées.
+- La première installation gérée utilise par défaut le dossier `CyImgView`, avec un emplacement personnalisable. Les réglages existants et projets personnels sont conservés. Les copies portables passent par le setup pour activer les mises à jour gérées.
 - Le manuel hors ligne et l’intégration Windows restent distribués. Les effets HLSL personnalisés sont déclarés comme fichiers applicatifs modifiables.
 - Retrait de la sélection de releases GitHub, du téléchargement ZIP et du remplacement de fichiers propres à l’application, ainsi que de l’ancien setup. Les nouvelles installations et mises à jour utilisent le protocole signé CyInstaller.
 - Les compilations de développement désactivent explicitement les mises à jour. Une installation gérée incomplète propose une réparation ou le setup, sans repli vers l’ancien updater.

@@ -1,5 +1,5 @@
 # Real CyImgView + CyInstaller acceptance in a fresh build/ sandbox.
-param([string]$EnginePath='',[string]$BuildDirectory='build/Release',[string]$PayloadDirectory='dist/win-x64',[string]$WorkDirectory='')
+param([string]$EnginePath='',[string]$BuildDirectory='build/Release',[string]$PayloadDirectory='dist/win-x64',[string]$WorkDirectory='',[switch]$CustomInstall)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 if(-not $EnginePath){$EnginePath=Join-Path (Split-Path $root -Parent) 'CyInstaller/build/bin/Release/cyinstall.exe'}
@@ -48,8 +48,8 @@ try{
     $sandbox=Join-Path $work 'sandbox';$releases=Join-Path $work 'releases'
     $repo=Join-Path $releases 'MrMybal/CyImgView'
     $config=Join-Path $sandbox 'AppData/CyImgView';$documents=Join-Path $sandbox 'Documents'
-    $legacy=Join-Path $sandbox 'LocalAppData/Programs/CyImgView'
-    $install=Join-Path $sandbox 'LocalAppData/Programs/CyImgView-CyInstaller'
+    $legacy=Join-Path $sandbox 'Legacy/CyImgView'
+    $install=Join-Path $sandbox $(if($CustomInstall){'Chosen Location/CyImgView'}else{'LocalAppData/Programs/CyImgView'})
     New-Item -ItemType Directory -Force $repo,$config,$documents,$legacy,(Join-Path $sandbox 'Temp') | Out-Null
     $env:CYI_SANDBOX=$sandbox;$env:CYI_RELEASES_DIR=$releases;$env:CYI_TEST_NO_ELEVATION='1'
     $env:LOCALAPPDATA=Join-Path $sandbox 'LocalAppData';$env:TEMP=Join-Path $sandbox 'Temp';$env:TMP=$env:TEMP
@@ -98,7 +98,9 @@ try{
     $occupiedHash=Hash (Join-Path $occupied 'marker.txt')
     $occupiedResult=Invoke-Cyi @('--json','install','--manifest',$manifestFile,'--payload',(Join-Path $first "CyImgView-$base-win-x64.zip"),'--version',$base,'--dir',$occupied,'--defaults','--no-launch')
     Check ($occupiedResult.Code -ne 0 -and (Hash (Join-Path $occupied 'marker.txt')) -eq $occupiedHash) 'occupied destination rejected without touching existing files'
-    $setupProcess=Start-Process -FilePath $setup -ArgumentList @('--silent') -WindowStyle Hidden -PassThru -Wait
+    $setupArgs=@('--silent')
+    if($CustomInstall){$setupArgs+=@('--dir',('"'+$install+'"'))}
+    $setupProcess=Start-Process -FilePath $setup -ArgumentList $setupArgs -WindowStyle Hidden -PassThru -Wait
     Check ($setupProcess.ExitCode -eq 0 -and (Test-Path -LiteralPath (Join-Path $install '_cyinstall/app-install.json'))) 'real offline setup installs engine, receipt and application'
     $installed=$true;$installedCli=Join-Path $install '_cyinstall/cyinstall.exe'
     Check ((Get-Content -LiteralPath $settings -Raw).Contains('custom_marker=preserve-me')) 'legacy settings preserved by first setup'

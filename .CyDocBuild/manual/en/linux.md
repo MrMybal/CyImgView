@@ -5,7 +5,7 @@ description: Install and use the native Linux desktop, with its current platform
 section: Guides
 parent: overview
 order: 6
-revision: 3
+revision: 4
 ---
 
 ## Native desktop {#linux}
@@ -20,6 +20,8 @@ The native workspace follows the Windows compact toolbar, mode tabs, tool column
 
 ## Install or keep a portable copy {#installation}
 
+You can choose a different installation folder if you have the required permissions.
+
 When the Linux release is published, download `CyImgView-<version>-linux-x64-setup.run` from the official [release page](https://github.com/MrMybal/CyImgView/releases). This full installer works offline. Make it executable and run it:
 
 ```sh
@@ -27,7 +29,7 @@ chmod +x CyImgView-<version>-linux-x64-setup.run
 ./CyImgView-<version>-linux-x64-setup.run
 ```
 
-The default per-user location is `~/.local/opt/CyImgView-CyInstaller`. Configuration lives in `~/.config/CyImgView`, data in `~/.local/share/CyImgView/data`. CyInstaller registers application and project launchers while preserving existing default applications. Use **Settings > Check now** or **Ctrl+U** for updates and maintenance. A managed portable copy updates through its own engine and keeps settings in `UserData/config/`. Install the verified local Debian package with `apt install ./CyImgView-1.12.0-linux-x64.deb`. The setup also accepts `--silent`.
+The default per-user location is `~/.local/opt/CyImgView`. Configuration lives in `~/.config/CyImgView`, data in `~/.local/share/CyImgView/data`. CyInstaller registers application and project launchers while preserving existing default applications. Use **Settings > Check now** or **Ctrl+U** for updates and maintenance. A managed portable copy updates through its own engine and keeps settings in `UserData/config/`. Install the verified local Debian package with `apt install ./CyImgView-1.12.0-linux-x64.deb`. The setup also accepts `--silent`.
 
 The portable `CyImgView-<version>-linux-x64.zip` includes Qt, image plugins, licenses and the offline manual. Extract the entire archive, preserve executable permissions, then run `./CyImgView`. Keep its `lib`, `qtplugins`, `plugins`, `translations`, `resources` and `Documentation` folders together. Do not run the application as root for everyday editing.
 

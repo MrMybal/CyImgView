@@ -35,7 +35,7 @@ def main():
     home = sandbox / 'home'
     config = home / '.config/CyImgView'
     documents = home / 'Documents'
-    install = home / '.local/opt/CyImgView-CyInstaller'
+    install = home / '.local/opt/CyImgView'
     state = home / '.local/share/cyinstaller/apps/mrmybal.cyimgview'
     for directory in (config, documents, sandbox / 'tmp', home / '.local/share/applications'):
         directory.mkdir(parents=True, exist_ok=True)

@@ -4,7 +4,7 @@ title: Mettre CyImgView à jour
 description: Recherchez une nouvelle version et installez-la depuis l’application.
 section: Guides
 order: 220
-sourceRevision: 5
+sourceRevision: 6
 parent: settings
 ---
 
@@ -24,8 +24,10 @@ L’ancien moteur ne peut pas lire les versions CyInstaller. Cette première tra
 
 1. Enregistrez votre travail et fermez l’ancienne application. Sauvegardez `%APPDATA%\CyImgView` en dehors des deux dossiers du programme ; gardez une copie indépendante des projets importants.
 2. Téléchargez `CyImgView-1.12.0-win-x64-setup.exe` depuis la release officielle **lorsqu’elle sera publiée**. N’utilisez pas une ancienne proposition de mise à jour intégrée pour cette transition.
-3. Installez dans un **nouveau dossier vide**. Le chemin par défaut est `%LOCALAPPDATA%\Programs\CyImgView-CyInstaller`, distinct de l’ancien `%LOCALAPPDATA%\Programs\CyImgView`. La configuration existante est réutilisée.
+3. Installez dans un **dossier vide**. Le dossier par défaut est `%LOCALAPPDATA%\Programs\CyImgView`. S’il contient encore l’ancienne application, désinstallez celle-ci en conservant ses données avant de lancer le setup, ou choisissez un autre dossier vide. Les réglages existants sont réutilisés.
 4. Lancez le nouveau raccourci, vérifiez vos réglages, ouvrez un projet et testez **Ctrl+U**. Après ces contrôles, retirez l’ancienne installation si vous le souhaitez. Son désinstalleur doit **conserver les réglages** : les deux versions partagent ce dossier.
+
+Une installation déjà gérée conserve son emplacement lors des mises à jour. Pour la déplacer, sauvegardez vos données, désinstallez-la via CyInstaller en conservant la configuration, puis réinstallez dans le dossier de votre choix avec le même périmètre.
 
 Ne copiez pas `_cyinstall` depuis un autre ordinateur et ne le créez pas manuellement. Une destination non gérée déjà occupée est refusée. Une copie portable gérée utilise le moteur de son dossier. Pour une ancienne copie portable, extrayez la nouvelle archive officielle dans un dossier distinct. Une installation gérée endommagée indique comment la réparer, sans revenir à l’ancien téléchargement.
 

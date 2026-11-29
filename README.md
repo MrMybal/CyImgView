@@ -108,7 +108,7 @@ Press **F1** or **?** for contextual help. The [illustrated CyDoc manual](https:
 Published application builds are for **Windows x64**. The main executable uses native C++ and Windows graphics APIs; no Node.js, Python or separate application runtime is needed to use it. Keep the supplied plugins, including the RAW plugin's OpenMP runtime.
 
 1. [Download the 1.12.0 installer](https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-win-x64-setup.exe) or the [portable ZIP](https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-win-x64-portable.zip).
-2. Run the installer for a per-user installation without administrator rights, or extract the **entire** portable archive.
+2. Run the installer and choose the suggested `CyImgView` folder or another empty folder you have permission to use. For portable use, extract the entire archive.
 3. Start **CyImgView.exe**. For a portable copy, keep `plugins/` and **all of `Documentation/`** beside it.
 
 The installer registers the native `.cyimg` project type with its document icon. In-app updates are available through GitHub; portable copies do not replace the installed file association. [Installation, updates and uninstall](https://mrmybal.github.io/CyImgView/Documentation.html#/en/installation).

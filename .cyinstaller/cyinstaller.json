@@ -40,8 +40,8 @@
     ],
     "default_scope": "user",
     "default_dir": {
-      "user": "{programs}/CyImgView-CyInstaller",
-      "machine": "{programfiles}/CyImgView-CyInstaller"
+      "user": "{programs}/{app.name}",
+      "machine": "{programfiles}/{app.name}"
     },
     "allow_custom_dir": true,
     "launch_after_install": true

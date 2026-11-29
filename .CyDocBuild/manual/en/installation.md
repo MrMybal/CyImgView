@@ -3,7 +3,7 @@ id: installation
 title: Install CyImgView
 section: Guides
 order: 5
-revision: 6
+revision: 7
 description: Install the app, keep a portable copy and remove it when needed.
 parent: overview
 ---
@@ -12,9 +12,11 @@ This installation guide describes Windows. See the [native Linux preview](doc:li
 
 ## Installation {#installation}
 
+You can choose a different installation folder if you have the required permissions.
+
 Starting with 1.12.0, releases use CyInstaller. Download `CyImgView-<version>-win-x64-setup.exe` from the official [releases](https://github.com/MrMybal/CyImgView/releases) when available. This full installer works offline.
 
-- **Current user**: `%LOCALAPPDATA%\Programs\CyImgView-CyInstaller`, without administrator rights. A machine-wide installation is also offered and requires elevation.
+- **Current user**: `%LOCALAPPDATA%\Programs\CyImgView`, without administrator rights. A machine-wide installation is also offered and requires elevation.
 - **Windows integration**: Start menu shortcut, optional desktop shortcut, and “Open with” handlers for supported formats. Existing default applications are preserved.
 - **Updates and recovery**: [CyInstaller updates](updates.md), normal closure before replacement, startup confirmation and rollback.
 - **Uninstall**: Windows **Settings > Apps**, through CyInstaller. Configuration/data are retained unless you explicitly request their removal.

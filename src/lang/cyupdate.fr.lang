@@ -3,7 +3,7 @@
 cyupdate.arguments = Arguments de lancement CyInstaller invalides.
 cyupdate.development = Les mises à jour automatiques sont désactivées dans cette compilation de développement. Utilisez une version de distribution installée par CyInstaller pour les tester.
 cyupdate.setup_title = Installer ou réparer avec CyInstaller
-cyupdate.setup_detail = Cette copie n’est pas gérée par CyInstaller. Exécutez une fois le setup CyInstaller de CyImgView pour activer les mises à jour signées.\n\nPour une ancienne installation, utilisez le dossier distinct CyImgView-CyInstaller. Vos réglages et projets d’image existants sont conservés.
+cyupdate.setup_detail = Utilisez le setup de CyImgView pour activer les mises à jour gérées. Choisissez un dossier vide. Si le dossier proposé est occupé, consultez la procédure de migration dans le manuel.
 cyupdate.repair_detail = Le moteur ou l’enregistrement CyInstaller est incomplet. Réparez cette installation avec son setup CyInstaller.\n\nConsultez le guide local de migration pour la récupération.
 cyupdate.repair = CyInstaller doit être réparé. Ouvrez les paramètres de mise à jour pour la récupération.
 cyupdate.downloads = Ouvrir les téléchargements officiels

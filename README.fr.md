@@ -108,7 +108,7 @@ Appuyez sur **F1** ou **?** pour l’aide contextuelle. Le [manuel illustré CyD
 Les versions publiées sont destinées à **Windows x64**. L’exécutable principal utilise C++ natif et les API graphiques de Windows ; Node.js, Python et un environnement d’exécution distinct ne sont pas nécessaires pour utiliser l’application. Gardez les plugins fournis, dont la bibliothèque d’exécution OpenMP du plugin RAW.
 
 1. [Téléchargez l’installeur 1.12.0](https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-win-x64-setup.exe) ou le [ZIP portable](https://github.com/MrMybal/CyImgView/releases/download/v1.12.0/CyImgView-1.12.0-win-x64-portable.zip).
-2. Lancez l’installeur pour une installation par utilisateur sans droits administrateur, ou extrayez **toute** l’archive portable.
+2. Lancez l’installeur et choisissez le dossier `CyImgView` proposé ou un autre dossier vide où vous avez les droits nécessaires. Pour le mode portable, extrayez toute l’archive.
 3. Lancez **CyImgView.exe**. En version portable, gardez `plugins/` et **tout le dossier `Documentation/`** à côté de l’exécutable.
 
 L’installeur enregistre les projets natifs `.cyimg` avec leur icône de document. Les mises à jour intégrées passent par GitHub ; les copies portables ne remplacent pas l’association de la version installée. [Installation, mises à jour et désinstallation](https://mrmybal.github.io/CyImgView/Documentation.html#/fr/installation).

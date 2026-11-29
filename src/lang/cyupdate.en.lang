@@ -3,7 +3,7 @@
 cyupdate.arguments = Invalid CyInstaller launch arguments.
 cyupdate.development = Automatic updates are disabled in this development build. Use a distribution build installed by CyInstaller to test updates.
 cyupdate.setup_title = Install or repair with CyInstaller
-cyupdate.setup_detail = This copy is not managed by CyInstaller. Run the CyImgView CyInstaller setup once to enable signed updates.\n\nFor an existing installation, use the separate CyImgView-CyInstaller folder. Your existing settings and image projects are preserved.
+cyupdate.setup_detail = Use the CyImgView installer to enable managed updates. Choose an empty folder. If the default folder is occupied, see the migration instructions in the manual.
 cyupdate.repair_detail = The CyInstaller engine or installation record is incomplete. Repair this installation with its CyInstaller setup.\n\nSee the local migration guide for recovery instructions.
 cyupdate.repair = CyInstaller needs repair. Open the update settings for recovery.
 cyupdate.downloads = Open official downloads
